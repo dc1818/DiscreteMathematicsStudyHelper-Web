@@ -1,5 +1,6 @@
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist";
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import { readingOrder } from "./layout";
 import { verify, indexPages } from "./parser";
 GlobalWorkerOptions.workerSrc = worker;
 export const openPDF = async (file: File) =>
@@ -17,24 +18,8 @@ export async function scan(
       report("Indexing page " + i + " of " + doc.numPages);
       const page = await doc.getPage(i);
       const { items } = await page.getTextContent();
-      const lines: string[] = [];
-      let line = "",
-        y = 0;
-      for (const item of items) {
-        if (!("str" in item)) continue;
-        if (Math.abs(item.transform[5] - y) > 4 && line.trim()) {
-          lines.push(line.trim());
-          line = "";
-        }
-        y = item.transform[5];
-        line += item.str;
-        if (item.hasEOL) {
-          if (line.trim()) lines.push(line.trim());
-          line = "";
-        }
-      }
-      if (line.trim()) lines.push(line.trim());
-      pages.push(lines);
+      const spans = items.filter((item) => "str" in item);
+      pages.push(readingOrder(spans, page.view[2] - page.view[0]));
       page.cleanup();
       if (
         !key &&

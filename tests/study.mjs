@@ -56,3 +56,46 @@ test("contents, section 9.4 and inline answer headings", () => {
   assert.equal(i.questions["9.4/2"].page, 2);
   assert.equal(i.answers["9.4/1"].text, "sample");
 });
+
+import { readingOrder } from "../src/layout.ts";
+test("two columns terminate at the next major heading", () => {
+  const span = (x, y, str) => ({
+    str,
+    transform: [1, 0, 0, 1, x, y],
+    width: 80,
+    height: 11,
+    hasEOL: true,
+  });
+  const page = readingOrder(
+    [
+      span(50, 680, "2.1 Sets"),
+      span(50, 640, "Exercises"),
+      span(50, 600, "1. Left"),
+      span(330, 600, "right continuation"),
+      span(50, 570, "**2. Across"),
+      span(330, 570, "3. Next"),
+      span(50, 500, "2.2 Operations"),
+      span(50, 470, "Not a question"),
+    ],
+    600,
+  );
+  const i = indexPages([page]);
+  assert.equal(i.questions["2.1/2"].text, "Across right continuation");
+  assert.equal(i.questions["2.1/3"].text, "Next");
+});
+test("label-only questions, repeated headings and chapter stops", () => {
+  const i = indexPages([
+    ["11.2", "E x e r c i s e s", "★ 27."],
+    [
+      "11.2 Trees",
+      "Exercises",
+      "diagram",
+      "28. text",
+      "Chapter 12",
+      "1. ignored",
+    ],
+  ]);
+  assert.equal(i.questions["11.2/27"].text, "diagram");
+  assert.equal(i.questions["11.2/28"].text, "text");
+  assert.equal(Object.keys(i.questions).length, 2);
+});

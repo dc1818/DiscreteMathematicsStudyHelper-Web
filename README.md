@@ -4,6 +4,8 @@ A standalone browser version of Discrete Mathematics Textbook Helper. Follow [Tr
 
 ## Run locally
 
+For the prebuilt package, extract all files and double-click `Start-Study-Helper.cmd` on Windows with Node.js 24 installed. On other platforms run `node preview.mjs` and open http://127.0.0.1:4173. Keep the terminal open while studying. This launcher serves only the built website on loopback. Use the same address each time to keep your library available.
+
 Use Node.js 24 and npm. Run `npm ci`, then `npm run dev`. For a release, run `npm test`, `npm run build` and `npm run preview`. Use HTTP on localhost or HTTPS on a host so YouTube can identify the embedding origin.
 
 For Cloudflare Pages, connect this repository, use Node 24, set the build command to `npm run build` and the output directory to `dist`. No API keys, functions or database are required. The static headers in `public/_headers` restrict connections and permit the YouTube player.

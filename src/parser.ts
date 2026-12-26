@@ -38,7 +38,10 @@ export function indexPages(pages: string[][], keyOnly = false) {
     )
       return;
     for (const [j, line] of lines.entries()) {
-      const s = line.trim().replace(/\s+/g, " ");
+      const s = line
+        .trim()
+        .replace(/\s+/g, " ")
+        .replace(/^E x e r c i s e s$/i, "Exercises");
       if (!s || /^\d+$/.test(s)) continue;
       if (
         (keyOnly || Object.keys(index.sections).length > 0) &&
@@ -51,8 +54,9 @@ export function indexPages(pages: string[][], keyOnly = false) {
         }
         continue;
       }
-      if (mode === "answers" && /^chapter\s+\d+$/i.test(s)) {
+      if (/^chapter\s+\d+$/i.test(s)) {
         section = "";
+        if (mode !== "answers") mode = "reading";
         active = undefined;
         continue;
       }
@@ -76,7 +80,7 @@ export function indexPages(pages: string[][], keyOnly = false) {
         continue;
       }
       if (
-        /^(key terms and results|review questions|supplementary exercises|computer (projects|exercises)|computations and explorations|writing projects)$/i.test(
+        /^(key terms and results|review questions|chapter review|self[- ]test|supplementary exercises|computer (projects|exercises)|computations and explorations|writing projects)$/i.test(
           s,
         )
       ) {
@@ -87,8 +91,8 @@ export function indexPages(pages: string[][], keyOnly = false) {
         else mode = "review";
         continue;
       }
-      if (/^exercises$/i.test(s) && mode === "reading") {
-        mode = "questions";
+      if (/^exercises$/i.test(s) && mode !== "answers") {
+        if (mode === "reading") mode = "questions";
         continue;
       }
       if (
@@ -104,9 +108,11 @@ export function indexPages(pages: string[][], keyOnly = false) {
           ? s.slice(inline?.[0].length ?? 0).split(/\s+(?=\d{1,3}\.\s)/)
           : [s];
       for (const part of parts) {
-        const match = part.match(/^[*★]?\s*(\d{1,3})\.(?:\s+|$)(.*)/);
+        const match = part.match(
+          /^(?:[*★∗]\s*){0,2}\s*(\d{1,3})\.(?:\s+|$)(.*)/,
+        );
         if (match) start(match[1], match[2], page);
-        else if (active) active.text += " " + part;
+        else if (active) active.text = (active.text + " " + part).trim();
       }
     }
   });
