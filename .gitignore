@@ -155,3 +155,18 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Private study material
+*.pdf
+*.db
+*.sqlite*
+*.mp4
+*.webm
+*.mkv
+*.exe
+*.pyz
+*.zip
+study_data/
+parsed/
+projects/
+video_chapter_matches.json
