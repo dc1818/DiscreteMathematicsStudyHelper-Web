@@ -1,0 +1,9 @@
+/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data: blob:; frame-src https://www.youtube-nocookie.com; object-src 'none'; form-action 'none'; base-uri 'self'
+/index.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data: blob:; frame-src https://www.youtube-nocookie.com; object-src 'none'; form-action 'none'; base-uri 'self'
+/interview/index.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self' https://play.rust-lang.org; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; object-src 'none'; form-action 'none'; base-uri 'self'

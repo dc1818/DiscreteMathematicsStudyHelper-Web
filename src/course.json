@@ -1,0 +1,876 @@
+[
+  {
+    "id": "rdXw7Ps9vxc",
+    "title": "Intro to Discrete Math - Welcome to the Course!",
+    "duration": "05:59",
+    "number": 1,
+    "section": "",
+    "topic": "Course introduction",
+    "related": []
+  },
+  {
+    "id": "B1v2-nGXNzs",
+    "title": "Intro to Sets | Examples, Notation & Properties",
+    "duration": "07:12",
+    "number": 2,
+    "section": "2.1",
+    "topic": "Sets",
+    "related": []
+  },
+  {
+    "id": "aTlR03t1dTQ",
+    "title": "Set-Roster vs Set-Builder notation",
+    "duration": "05:15",
+    "number": 3,
+    "section": "2.1",
+    "topic": "Sets",
+    "related": []
+  },
+  {
+    "id": "GqvX4Fi0jbM",
+    "title": "The Empty Set & Vacuous Truth",
+    "duration": "04:07",
+    "number": 4,
+    "section": "2.1",
+    "topic": "Sets",
+    "related": [
+      "1.1",
+      "1.4"
+    ]
+  },
+  {
+    "id": "ufjEv-5nmcA",
+    "title": "Cartesian Product of Two Sets A x B",
+    "duration": "07:10",
+    "number": 5,
+    "section": "2.1",
+    "topic": "Sets",
+    "related": [
+      "2.3",
+      "9.1"
+    ]
+  },
+  {
+    "id": "0dzNlrNJYdc",
+    "title": "Relations between two sets | Definition + First Examples",
+    "duration": "06:39",
+    "number": 6,
+    "section": "9.1",
+    "topic": "Relations and Their Properties",
+    "related": [
+      "2.1",
+      "2.3"
+    ]
+  },
+  {
+    "id": "G8qvOZ9DE3c",
+    "title": "The intuitive idea of a function",
+    "duration": "05:51",
+    "number": 7,
+    "section": "2.3",
+    "topic": "Functions",
+    "related": []
+  },
+  {
+    "id": "-a5FaFp87N4",
+    "title": "Formal Definition of a Function using the Cartesian Product",
+    "duration": "05:47",
+    "number": 8,
+    "section": "2.3",
+    "topic": "Functions",
+    "related": [
+      "2.1",
+      "9.1"
+    ]
+  },
+  {
+    "id": "b_sxTCjruJE",
+    "title": "Example: Is this relation a function?",
+    "duration": "05:09",
+    "number": 9,
+    "section": "2.3",
+    "topic": "Functions",
+    "related": [
+      "9.1"
+    ]
+  },
+  {
+    "id": "q2eyZZK-OIk",
+    "title": "Intro to Logical Statements",
+    "duration": "06:19",
+    "number": 10,
+    "section": "1.1",
+    "topic": "Propositional Logic",
+    "related": [
+      "12.1"
+    ]
+  },
+  {
+    "id": "7mulE-zramc",
+    "title": "Intro to Truth Tables | Negation, Conjunction, and Disjunction",
+    "duration": "05:53",
+    "number": 11,
+    "section": "1.1",
+    "topic": "Propositional Logic",
+    "related": [
+      "12.1"
+    ]
+  },
+  {
+    "id": "LNSfM86I8is",
+    "title": "Truth Table Example: ~p V ~q",
+    "duration": "03:24",
+    "number": 12,
+    "section": "1.1",
+    "topic": "Propositional Logic",
+    "related": [
+      "12.1"
+    ]
+  },
+  {
+    "id": "U2zPxuj8mnI",
+    "title": "Logical Equivalence of Two Statements",
+    "duration": "03:42",
+    "number": 13,
+    "section": "1.3",
+    "topic": "Propositional Equivalences",
+    "related": [
+      "12.1"
+    ]
+  },
+  {
+    "id": "Ji2vr-9duPI",
+    "title": "Tautologies and Contradictions",
+    "duration": "03:41",
+    "number": 14,
+    "section": "1.3",
+    "topic": "Propositional Equivalences",
+    "related": [
+      "12.1"
+    ]
+  },
+  {
+    "id": "93CxSLi89Ok",
+    "title": "3 Ways to Show a Logical Equivalence | Ex: DeMorgan's Laws",
+    "duration": "05:29",
+    "number": 15,
+    "section": "1.3",
+    "topic": "Propositional Equivalences",
+    "related": [
+      "12.1"
+    ]
+  },
+  {
+    "id": "F3544ZyO-eU",
+    "title": "Conditional Statements: if p then q",
+    "duration": "07:09",
+    "number": 16,
+    "section": "1.1",
+    "topic": "Propositional Logic",
+    "related": [
+      "12.1"
+    ]
+  },
+  {
+    "id": "AQ0f4rsbsrQ",
+    "title": "Vacuously True Statements",
+    "duration": "02:01",
+    "number": 17,
+    "section": "1.1",
+    "topic": "Propositional Logic",
+    "related": [
+      "1.7"
+    ]
+  },
+  {
+    "id": "j7qVcc6X8g4",
+    "title": "Negating a Conditional Statement",
+    "duration": "02:52",
+    "number": 18,
+    "section": "1.1",
+    "topic": "Propositional Logic",
+    "related": [
+      "1.3",
+      "12.1"
+    ]
+  },
+  {
+    "id": "h83bzYAfgrM",
+    "title": "Contrapositive of a Conditional Statement",
+    "duration": "05:00",
+    "number": 19,
+    "section": "1.1",
+    "topic": "Propositional Logic",
+    "related": [
+      "1.8"
+    ]
+  },
+  {
+    "id": "BNhp6LXncI0",
+    "title": "The converse and inverse of a conditional statement",
+    "duration": "05:05",
+    "number": 20,
+    "section": "1.1",
+    "topic": "Propositional Logic",
+    "related": []
+  },
+  {
+    "id": "oHijygNdx_8",
+    "title": "Biconditional Statements | \"if and only if\"",
+    "duration": "02:54",
+    "number": 21,
+    "section": "1.1",
+    "topic": "Propositional Logic",
+    "related": [
+      "12.1"
+    ]
+  },
+  {
+    "id": "NTSZMdGlo4g",
+    "title": "Logical Arguments - Modus Ponens & Modus Tollens",
+    "duration": "08:44",
+    "number": 22,
+    "section": "1.6",
+    "topic": "Rules of Inference",
+    "related": []
+  },
+  {
+    "id": "pHWaxuyfK2s",
+    "title": "Logical Argument Forms: Generalizations, Specialization, Contradiction",
+    "duration": "03:23",
+    "number": 23,
+    "section": "1.6",
+    "topic": "Rules of Inference",
+    "related": [
+      "1.8"
+    ]
+  },
+  {
+    "id": "ON7yAw6W9VY",
+    "title": "Analyzing an argument for validity",
+    "duration": "02:13",
+    "number": 24,
+    "section": "1.6",
+    "topic": "Rules of Inference",
+    "related": []
+  },
+  {
+    "id": "9MPA_LUmmoo",
+    "title": "Predicates and their Truth Sets",
+    "duration": "06:04",
+    "number": 25,
+    "section": "1.4",
+    "topic": "Predicates and Quantifiers",
+    "related": [
+      "2.1"
+    ]
+  },
+  {
+    "id": "GJpezCUMOxA",
+    "title": "Universal and Existential Quantifiers, ∀ \"For All\" and ∃ \"There Exists\"",
+    "duration": "09:32",
+    "number": 26,
+    "section": "1.4",
+    "topic": "Predicates and Quantifiers",
+    "related": []
+  },
+  {
+    "id": "q1rKFGSiZE8",
+    "title": "Negating Universal and Existential Quantifiers",
+    "duration": "08:03",
+    "number": 27,
+    "section": "1.4",
+    "topic": "Predicates and Quantifiers",
+    "related": []
+  },
+  {
+    "id": "jLVKV5LJjaw",
+    "title": "Negating Logical Statements with Multiple Quantifiers",
+    "duration": "08:35",
+    "number": 28,
+    "section": "1.5",
+    "topic": "Nested Quantifiers",
+    "related": []
+  },
+  {
+    "id": "4XrfeNIGUKM",
+    "title": "Universal Conditionals P(x) implies Q(x)",
+    "duration": "03:27",
+    "number": 29,
+    "section": "1.4",
+    "topic": "Predicates and Quantifiers",
+    "related": [
+      "1.1"
+    ]
+  },
+  {
+    "id": "KCMGWRoPuMY",
+    "title": "Necessary and Sufficient Conditions",
+    "duration": "07:37",
+    "number": 30,
+    "section": "1.1",
+    "topic": "Propositional Logic",
+    "related": []
+  },
+  {
+    "id": "dlKcfGu-WpI",
+    "title": "Formal Definitions in Math | Ex: Even & Odd Integers",
+    "duration": "03:23",
+    "number": 31,
+    "section": "1.7",
+    "topic": "Introduction to Proofs",
+    "related": []
+  },
+  {
+    "id": "L74bnJWdHDo",
+    "title": "How to Prove Math Theorems | 1st Ex: Even + Odd = Odd",
+    "duration": "08:35",
+    "number": 32,
+    "section": "1.7",
+    "topic": "Introduction to Proofs",
+    "related": []
+  },
+  {
+    "id": "oqTg3D_jZWo",
+    "title": "Step-By-Step Guide to Proofs | Ex: product of two evens is even",
+    "duration": "18:41",
+    "number": 33,
+    "section": "1.7",
+    "topic": "Introduction to Proofs",
+    "related": []
+  },
+  {
+    "id": "JL2DXGFO8S8",
+    "title": "Rational Numbers | Definition + First Proof",
+    "duration": "06:40",
+    "number": 34,
+    "section": "1.7",
+    "topic": "Introduction to Proofs",
+    "related": []
+  },
+  {
+    "id": "F78_7Lv-7vM",
+    "title": "Proving that divisibility is transitive",
+    "duration": "11:09",
+    "number": 35,
+    "section": "1.7",
+    "topic": "Introduction to Proofs",
+    "related": [
+      "4.1",
+      "9.1"
+    ]
+  },
+  {
+    "id": "TcfVpnRRAvk",
+    "title": "Disproving implications with Counterexamples",
+    "duration": "08:18",
+    "number": 36,
+    "section": "1.8",
+    "topic": "Proof Methods and Strategy",
+    "related": []
+  },
+  {
+    "id": "2A-EaY78bwc",
+    "title": "Proof by Division Into Cases",
+    "duration": "05:41",
+    "number": 37,
+    "section": "1.8",
+    "topic": "Proof Methods and Strategy",
+    "related": []
+  },
+  {
+    "id": "huGWXh4l1M0",
+    "title": "Proof by Contradiction | Method & First Example",
+    "duration": "09:00",
+    "number": 38,
+    "section": "1.8",
+    "topic": "Proof Methods and Strategy",
+    "related": []
+  },
+  {
+    "id": "0YqZIHFmVzg",
+    "title": "Proof by Contrapositive | Method & First Example",
+    "duration": "03:38",
+    "number": 39,
+    "section": "1.8",
+    "topic": "Proof Methods and Strategy",
+    "related": []
+  },
+  {
+    "id": "jCUOhbk1O_o",
+    "title": "Quotient-Remainder Theorem and Modular Arithmetic",
+    "duration": "09:30",
+    "number": 40,
+    "section": "4.1",
+    "topic": "Divisibility and Modular Arithmetic",
+    "related": [
+      "4.4"
+    ]
+  },
+  {
+    "id": "inUkhh8-h-I",
+    "title": "Proof: There are infinitely many primes numbers",
+    "duration": "07:09",
+    "number": 41,
+    "section": "4.3",
+    "topic": "Primes and Greatest Common Divisors",
+    "related": [
+      "1.8"
+    ]
+  },
+  {
+    "id": "VG9ft4_dK24",
+    "title": "Introduction to sequences",
+    "duration": "06:14",
+    "number": 42,
+    "section": "2.4",
+    "topic": "Sequences and Summations",
+    "related": []
+  },
+  {
+    "id": "3kezO88rEvE",
+    "title": "The formal definition of a sequence.",
+    "duration": "03:50",
+    "number": 43,
+    "section": "2.4",
+    "topic": "Sequences and Summations",
+    "related": [
+      "2.3"
+    ]
+  },
+  {
+    "id": "q7jHR9ar1Fo",
+    "title": "The sum and product of finite sequences",
+    "duration": "09:20",
+    "number": 44,
+    "section": "2.4",
+    "topic": "Sequences and Summations",
+    "related": []
+  },
+  {
+    "id": "GdM_iA1Zek4",
+    "title": "Intro to Mathematical Induction",
+    "duration": "12:15",
+    "number": 45,
+    "section": "5.1",
+    "topic": "Mathematical Induction",
+    "related": []
+  },
+  {
+    "id": "L5iCGi3dW-Y",
+    "title": "Induction Proofs Involving Inequalities.",
+    "duration": "06:34",
+    "number": 46,
+    "section": "5.1",
+    "topic": "Mathematical Induction",
+    "related": []
+  },
+  {
+    "id": "rfA0h9udl7E",
+    "title": "Strong Induction // Intro and Full Example",
+    "duration": "10:09",
+    "number": 47,
+    "section": "5.2",
+    "topic": "Strong Induction and Well-Ordering",
+    "related": []
+  },
+  {
+    "id": "0OcUAjOXmFc",
+    "title": "Recursive Sequences",
+    "duration": "07:37",
+    "number": 48,
+    "section": "5.3",
+    "topic": "Recursive Definitions and Structural Induction",
+    "related": [
+      "2.4",
+      "8.1"
+    ]
+  },
+  {
+    "id": "qmm9GPhA1MY",
+    "title": "The Miraculous Fibonacci Sequence",
+    "duration": "06:23",
+    "number": 49,
+    "section": "5.3",
+    "topic": "Recursive Definitions and Structural Induction",
+    "related": [
+      "2.4",
+      "8.1",
+      "8.2"
+    ]
+  },
+  {
+    "id": "3qzykhjtQzU",
+    "title": "Prove A is a subset of B with the ELEMENT METHOD",
+    "duration": "06:36",
+    "number": 50,
+    "section": "2.1",
+    "topic": "Sets",
+    "related": [
+      "1.7",
+      "2.2"
+    ]
+  },
+  {
+    "id": "oSV4qwO_kNY",
+    "title": "Proving equalities of sets using the element method",
+    "duration": "03:01",
+    "number": 51,
+    "section": "2.2",
+    "topic": "Set Operations",
+    "related": [
+      "1.7",
+      "2.1"
+    ]
+  },
+  {
+    "id": "EF3m9bSbtdI",
+    "title": "The union of two sets",
+    "duration": "05:07",
+    "number": 52,
+    "section": "2.2",
+    "topic": "Set Operations",
+    "related": []
+  },
+  {
+    "id": "zEvQTK17xzY",
+    "title": "The Intersection of Two Sets",
+    "duration": "05:47",
+    "number": 53,
+    "section": "2.2",
+    "topic": "Set Operations",
+    "related": []
+  },
+  {
+    "id": "G4NLidjwbEA",
+    "title": "Universes and Complements in Set Theory",
+    "duration": "02:50",
+    "number": 54,
+    "section": "2.2",
+    "topic": "Set Operations",
+    "related": []
+  },
+  {
+    "id": "CKuV0WxNVUU",
+    "title": "Using the Element Method to prove a Set Containment w/ Modus Tollens",
+    "duration": "03:42",
+    "number": 55,
+    "section": "2.2",
+    "topic": "Set Operations",
+    "related": [
+      "1.6",
+      "2.1"
+    ]
+  },
+  {
+    "id": "-P1zMabaQi8",
+    "title": "Power Sets and the Cardinality of the Continuum",
+    "duration": "14:43",
+    "number": 56,
+    "section": "2.5",
+    "topic": "Cardinality of Sets",
+    "related": [
+      "2.1"
+    ]
+  },
+  {
+    "id": "cQiyDUiIcOQ",
+    "title": "Relations and their Inverses",
+    "duration": "02:49",
+    "number": 57,
+    "section": "9.1",
+    "topic": "Relations and Their Properties",
+    "related": []
+  },
+  {
+    "id": "q0xN_N7l_Kw",
+    "title": "Reflexive, Symmetric, and Transitive Relations on a Set",
+    "duration": "06:54",
+    "number": 58,
+    "section": "9.1",
+    "topic": "Relations and Their Properties",
+    "related": [
+      "9.5"
+    ]
+  },
+  {
+    "id": "T6RUxvJR8i4",
+    "title": "Equivalence Relations - Reflexive, Symmetric, and Transitive",
+    "duration": "04:36",
+    "number": 59,
+    "section": "9.5",
+    "topic": "Equivalence Relations",
+    "related": [
+      "9.1"
+    ]
+  },
+  {
+    "id": "TctNssYMXJE",
+    "title": "You need to check EVERY spot for reflexivity, symmetry, and transitivity",
+    "duration": "03:40",
+    "number": 60,
+    "section": "9.1",
+    "topic": "Relations and Their Properties",
+    "related": [
+      "9.5"
+    ]
+  },
+  {
+    "id": "4wV9xGJXFjg",
+    "title": "Introduction to probability // Events, Sample Space, Formula, Independence",
+    "duration": "08:52",
+    "number": 61,
+    "section": "7.1",
+    "topic": "An Introduction to Discrete Probability",
+    "related": [
+      "7.2"
+    ]
+  },
+  {
+    "id": "NBy1j5PZfjk",
+    "title": "Example: Computing Probabilities using P(E)=N(E)/N(S)",
+    "duration": "02:02",
+    "number": 62,
+    "section": "7.1",
+    "topic": "An Introduction to Discrete Probability",
+    "related": []
+  },
+  {
+    "id": "RQPLqE2EQe4",
+    "title": "What is the probability of guessing a 4 digit pin code?",
+    "duration": "06:22",
+    "number": 63,
+    "section": "7.1",
+    "topic": "An Introduction to Discrete Probability",
+    "related": [
+      "6.1"
+    ]
+  },
+  {
+    "id": "41TcebW7-4c",
+    "title": "Counting with Triple Intersections // Example & Formula",
+    "duration": "11:07",
+    "number": 64,
+    "section": "8.5",
+    "topic": "Inclusion–Exclusion",
+    "related": [
+      "2.2"
+    ]
+  },
+  {
+    "id": "a7X8N1h0yWg",
+    "title": "Permutations: How many ways to rearrange the letters in a word?",
+    "duration": "06:53",
+    "number": 65,
+    "section": "6.3",
+    "topic": "Permutations and Combinations",
+    "related": [
+      "6.1"
+    ]
+  },
+  {
+    "id": "gLfpNYg9Hyk",
+    "title": "The summation rule for disjoint unions",
+    "duration": "05:55",
+    "number": 66,
+    "section": "6.1",
+    "topic": "The Basics of Counting",
+    "related": [
+      "2.2"
+    ]
+  },
+  {
+    "id": "U_kOuvs6zcw",
+    "title": "Counting formula for two intersecting sets: N(A union B)=N(A)+N(B)-N(A intersect B)",
+    "duration": "07:32",
+    "number": 67,
+    "section": "8.5",
+    "topic": "Inclusion–Exclusion",
+    "related": [
+      "2.2"
+    ]
+  },
+  {
+    "id": "6KYp4zjqT6s",
+    "title": "Combinations Formula: Counting the number of ways to choose r items from n items.",
+    "duration": "06:33",
+    "number": 68,
+    "section": "6.3",
+    "topic": "Permutations and Combinations",
+    "related": [
+      "6.4"
+    ]
+  },
+  {
+    "id": "je6xyt2UZCw",
+    "title": "How many ways are there to reorder the word MISSISSIPPI? // Choose Formula Example",
+    "duration": "07:04",
+    "number": 69,
+    "section": "6.5",
+    "topic": "Generalized Permutations and Combinations",
+    "related": [
+      "6.3"
+    ]
+  },
+  {
+    "id": "LtgT1cuUkP8",
+    "title": "Counting and Probability Walkthrough",
+    "duration": "17:18",
+    "number": 70,
+    "section": "6.1",
+    "topic": "The Basics of Counting",
+    "related": [
+      "6.3",
+      "7.1"
+    ]
+  },
+  {
+    "id": "ibINrxJLvlM",
+    "title": "Intro to Conditional Probability",
+    "duration": "06:14",
+    "number": 71,
+    "section": "7.2",
+    "topic": "Probability Theory",
+    "related": []
+  },
+  {
+    "id": "OYT0AcuLXu8",
+    "title": "Two Conditional Probability Examples (what's the difference???)",
+    "duration": "06:16",
+    "number": 72,
+    "section": "7.2",
+    "topic": "Probability Theory",
+    "related": []
+  },
+  {
+    "id": "nz-ADHZrYxk",
+    "title": "Conditional Probability With Tables | Chance of an Orange M&M???",
+    "duration": "09:37",
+    "number": 73,
+    "section": "7.2",
+    "topic": "Probability Theory",
+    "related": []
+  },
+  {
+    "id": "XQoLVl31ZfQ",
+    "title": "Bayes' Theorem - The Simplest Case",
+    "duration": "05:31",
+    "number": 74,
+    "section": "7.3",
+    "topic": "Bayes' Theorem",
+    "related": []
+  },
+  {
+    "id": "HaYbxQC61pw",
+    "title": "Bayes' Theorem Example: Surprising False Positives",
+    "duration": "12:37",
+    "number": 75,
+    "section": "7.3",
+    "topic": "Bayes' Theorem",
+    "related": []
+  },
+  {
+    "id": "k6Dw0on6NtM",
+    "title": "Bayes' Theorem - Example: A disjoint union",
+    "duration": "08:32",
+    "number": 76,
+    "section": "7.3",
+    "topic": "Bayes' Theorem",
+    "related": []
+  },
+  {
+    "id": "dejy4PPCFHY",
+    "title": "IS CHESS A GAME OF CHANCE? Classical vs Frequentist vs Bayesian Probability",
+    "duration": "13:26",
+    "number": 77,
+    "section": "7.2",
+    "topic": "Probability Theory",
+    "related": []
+  },
+  {
+    "id": "rHdX3ANxofs",
+    "title": "Intro to Markov Chains & Transition Diagrams",
+    "duration": "11:25",
+    "number": 78,
+    "section": "10.1",
+    "topic": "Graphs and Graph Models",
+    "related": [
+      "7.2",
+      "9.1"
+    ]
+  },
+  {
+    "id": "1GKtfgwf3ig",
+    "title": "Markov Chains & Transition Matrices",
+    "duration": "06:54",
+    "number": 79,
+    "section": "2.6",
+    "topic": "Matrices",
+    "related": [
+      "7.2",
+      "10.1",
+      "10.3"
+    ]
+  },
+  {
+    "id": "K7TL5NMlKIk",
+    "title": "Intro to Linear Programming",
+    "duration": "14:23",
+    "number": 80,
+    "section": "3.1",
+    "topic": "Algorithms",
+    "related": [
+      "10.6"
+    ]
+  },
+  {
+    "id": "C7YrMRdLkqo",
+    "title": "Intro to Graph Theory | Definitions & Ex: 7 Bridges of Konigsberg",
+    "duration": "05:53",
+    "number": 81,
+    "section": "10.1",
+    "topic": "Graphs and Graph Models",
+    "related": [
+      "10.2",
+      "10.5"
+    ]
+  },
+  {
+    "id": "gC0RNpD2P1Y",
+    "title": "Properties in Graph Theory: Complete, Connected, Subgraph, Induced Subgraph",
+    "duration": "04:03",
+    "number": 82,
+    "section": "10.2",
+    "topic": "Graph Terminology and Special Types of Graphs",
+    "related": [
+      "10.4"
+    ]
+  },
+  {
+    "id": "WTNBNSUhSTY",
+    "title": "Degree of Vertices | Definition, Theorem & Example | Graph Theory",
+    "duration": "04:57",
+    "number": 83,
+    "section": "10.2",
+    "topic": "Graph Terminology and Special Types of Graphs",
+    "related": []
+  },
+  {
+    "id": "dSK5jTEe-AM",
+    "title": "Euler Paths & the 7 Bridges of Konigsberg | Graph Theory",
+    "duration": "06:24",
+    "number": 84,
+    "section": "10.5",
+    "topic": "Euler and Hamilton Paths",
+    "related": []
+  },
+  {
+    "id": "L_n6zn_CRrU",
+    "title": "The End of Discrete Math - Congrats! Some final thoughts...",
+    "duration": "04:22",
+    "number": 85,
+    "section": "",
+    "topic": "Course wrap-up",
+    "related": []
+  }
+]

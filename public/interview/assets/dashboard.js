@@ -1,0 +1,3286 @@
+const links = {
+  jsden: "https://jsden.com/interview-prep",
+  pythonFiles: "https://cs50.harvard.edu/python/",
+  pythonData: "https://cs50.harvard.edu/python/weeks/6/",
+  pythonVenv: "https://cs50.dev/",
+  odinDb:
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/databases",
+  odinNode:
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+  odinReact:
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+  jsBank:
+    "https://www.greatfrontend.com/questions/javascript-interview-questions",
+  reactBank: "https://github.com/greatfrontend/top-reactjs-interview-questions",
+  frontBank: "https://www.frontendinterviewhandbook.com/",
+  leetcode: "https://leetcode.com/studyplan/leetcode-75/",
+  top150: "https://leetcode.com/studyplan/top-interview-150/",
+  datalemur: "https://datalemur.com/questions",
+  deBank:
+    "https://github.com/data-engineering-interviews/data-engineering-interview-questions",
+  systemBank: "https://github.com/donnemartin/system-design-primer",
+  sdetBank: "https://github.com/Test-Architect/sdet-interview-question-catalog",
+  behaviorBank:
+    "https://www.techinterviewhandbook.org/behavioral-interview-questions/",
+  mdn: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+  mdnEquality:
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+  mdnClosure:
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+  mdnPromise:
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+  mdnLoop: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+  mdnHttp: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+  typescript: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+  reactRender: "https://react.dev/learn/render-and-commit",
+  reactEffect: "https://react.dev/learn/synchronizing-with-effects",
+  reactLists: "https://react.dev/learn/rendering-lists",
+  python: "https://docs.python.org/3/tutorial/",
+  postgres: "https://www.postgresql.org/docs/current/queries.html",
+  pgIndex: "https://www.postgresql.org/docs/current/indexes.html",
+  pgTx: "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+  playwright: "https://playwright.dev/docs/best-practices",
+  pytest: "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+  zoomcamp:
+    "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/",
+  duckdb: "https://duckdb.org/docs/stable/clients/python/overview",
+  dbt: "https://github.com/dbt-labs/jaffle_shop_duckdb",
+  dbtTests: "https://docs.getdbt.com/docs/build/data-tests",
+  mongo: "https://www.mongodb.com/docs/manual/data-modeling/",
+  pipeline: "https://duckdb.org/docs/stable/data/overview",
+  fullstack: "https://fullstackopen.com/en/",
+  pandas: "https://pandas.pydata.org/docs/getting_started/index.html",
+};
+const bankNames = {
+  jsBank: "GreatFrontEnd JavaScript",
+  reactBank: "GreatFrontEnd React",
+  frontBank: "Front End Interview Handbook",
+  leetcode: "LeetCode 75",
+  top150: "LeetCode Top Interview 150",
+  datalemur: "DataLemur",
+  deBank: "Data Engineering Interview Questions",
+  systemBank: "System Design Primer",
+  sdetBank: "SDET Interview Catalog",
+  behaviorBank: "Tech Interview Handbook",
+};
+const refNames = {
+  mdn: "MDN JavaScript Guide",
+  mdnEquality: "MDN Equality Comparisons",
+  mdnClosure: "MDN Closures",
+  mdnPromise: "MDN Promise Reference",
+  mdnLoop: "MDN Event Loop",
+  mdnHttp: "MDN HTTP Reference",
+  typescript: "TypeScript Handbook",
+  reactRender: "React Render and Commit",
+  reactEffect: "React Effects",
+  reactLists: "React Lists",
+  python: "Python Documentation",
+  postgres: "PostgreSQL Documentation",
+  pgIndex: "PostgreSQL Indexes",
+  pgTx: "PostgreSQL Transactions",
+  playwright: "Playwright Best Practices",
+  pytest: "pytest Documentation",
+  zoomcamp: "Airflow Pipeline Concepts",
+  behaviorBank: "Tech Interview Handbook",
+  systemBank: "System Design Primer",
+};
+
+const themes = [
+  [
+    "Baseline and retrieval",
+    "Establish your baseline and explain familiar concepts without notes.",
+    "Arrays, maps, JavaScript execution and SQL aggregation",
+  ],
+  [
+    "Async JavaScript and joins",
+    "Make asynchronous behavior and relational joins easy to explain.",
+    "Two pointers, promises, the event loop and joins",
+  ],
+  [
+    "HTTP, APIs and Python",
+    "Connect client, server and database behavior.",
+    "Binary search, HTTP, REST and Python iterators",
+  ],
+  [
+    "Databases and CRUD",
+    "Build and explain dependable data-backed operations.",
+    "Trees, transactions, indexes and validation",
+  ],
+  [
+    "Testing and debugging",
+    "Diagnose failures and distinguish major test layers.",
+    "Heaps, pytest, Playwright and SQL windows",
+  ],
+  [
+    "TypeScript and orchestration",
+    "Explain typed boundaries and repeatable pipelines.",
+    "Graphs, narrowing, generics and idempotency",
+  ],
+  [
+    "React and automation",
+    "Explain rendering, effects and maintainable tests.",
+    "Intervals, React state, fixtures and selectors",
+  ],
+  [
+    "Backend systems",
+    "Reason about caching, queues and consistency.",
+    "Caching, queues, rate limits and pagination",
+  ],
+  [
+    "Data pipelines",
+    "Turn project work into a clean technical story.",
+    "Batch work, quality checks, lineage and modeling",
+  ],
+  [
+    "Timed problem solving",
+    "Perform within realistic limits while narrating.",
+    "25-minute screens, SQL cases and debugging",
+  ],
+  [
+    "Interview simulations",
+    "Combine recall, coding and project stories.",
+    "Mixed problems, STAR stories and gap repair",
+  ],
+  [
+    "Consolidation",
+    "Close high-value gaps and reduce load.",
+    "Targeted review, one final mock and portfolio polish",
+  ],
+];
+const odinStages = [
+  [
+    "JavaScript targeted review",
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+    [
+      "Factory Functions and the Module Pattern",
+      "Classes",
+      "ES6 Modules",
+      "npm",
+      "JSON",
+      "Asynchronous Code",
+      "Working with APIs",
+      "Async and Await",
+      "Project: Weather App",
+      "Testing Basics",
+      "Project: Testing Practice",
+    ],
+    "Try each lesson's knowledge checks first. If familiar, demonstrate the behavior in a small example; otherwise complete the assigned practice. Build the Weather App and testing exercises.",
+    "js-scope closure event-loop await test-layers",
+  ],
+  [
+    "React review and integration",
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+    [
+      "Passing Data Between Components",
+      "Keys In React",
+      "Introduction To State",
+      "More On State",
+      "How To Deal With Side Effects",
+      "Project: Memory Card",
+      "Introduction To React Testing",
+      "Mocking Callbacks And Components",
+      "React Router",
+      "Fetching Data In React",
+      "Project: Shopping Cart",
+    ],
+    "Review state and effects, then complete the Memory Card and Shopping Cart assignments, including routing, data fetching and testing.",
+    "react-render react-key react-effect closure react-effect mocks test-layers selectors",
+  ],
+  [
+    "SQL foundations",
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/databases",
+    ["Databases", "Databases and SQL", "Project: SQL Zoo"],
+    "Complete the SQL Zoo assignment linked by Odin. Save queries you initially got wrong and explain joins, grouping and NULL.",
+    "where-having joins null-sql",
+  ],
+  [
+    "Node fundamentals",
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    [
+      "Introduction to the Back End",
+      "Introduction: What is NodeJS?",
+      "Getting Started",
+      "Debugging Node",
+      "Project: Basic Informational Site",
+      "Environment Variables",
+    ],
+    "Run the informational site locally. Explain how a request reaches your code and how configuration is loaded.",
+    "event-loop await http-status",
+  ],
+  [
+    "Express and request handling",
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    [
+      "Introduction to Frameworks",
+      "Introduction to Express",
+      "Routes",
+      "Controllers",
+      "Views",
+      "Project: Mini Message Board",
+    ],
+    "Complete the message-board assignment and trace one request through route, controller and response.",
+    "http-status http-idempotent validation",
+  ],
+  [
+    "PostgreSQL application data",
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    [
+      "Forms and Data Handling",
+      "Installing PostgreSQL",
+      "Using PostgreSQL",
+      "Project: Inventory Application",
+    ],
+    "Complete inventory CRUD with related tables. Test invalid input, missing records and deletion rules.",
+    "joins transaction index validation",
+  ],
+  [
+    "Authentication",
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    ["Authentication Basics", "Project: Members Only"],
+    "Complete the authentication project. Test logged-out access and authorization, not only successful login.",
+    "http-status validation",
+  ],
+  [
+    "ORMs and schema changes",
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    ["Prisma ORM", "Project: File Uploader"],
+    "Complete the ORM exercise/project and explain a relation and schema migration. Use the lesson's local setup where available.",
+    "transaction index",
+  ],
+  [
+    "Backend APIs",
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    ["API Basics", "API Security", "Project: Blog API"],
+    "Build the Blog API assignment and its separate frontend clients; connect a React UI to the API and PostgreSQL.",
+    "http-idempotent validation pagination",
+  ],
+  [
+    "Backend testing",
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    ["Testing Routes and Controllers", "Testing Database Operations"],
+    "Follow the testing assignments. Include a success case, invalid input and unauthorized access where applicable.",
+    "api-test test-layers mocks flaky",
+  ],
+  [
+    "Full-stack project",
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    ["Project: Messaging App"],
+    "Complete the messaging assignment with React, Express and PostgreSQL. Work in small tested increments.",
+    "queue pagination project-story bug-story",
+  ],
+  [
+    "Deployment and portfolio",
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    ["Deployment", "Conclusion"],
+    "Apply the deployment lesson to your strongest completed app. Document configuration, tests and setup. Hosting may require a separate account; never commit secrets.",
+    "ownership learning failure conflict unknown",
+  ],
+];
+const odinLessons = [
+  {
+    title: "Factory Functions and the Module Pattern",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+    stage: 0,
+  },
+  {
+    title: "Classes",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+    stage: 0,
+  },
+  {
+    title: "ES6 Modules",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+    stage: 0,
+  },
+  {
+    title: "npm",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+    stage: 0,
+  },
+  {
+    title: "JSON",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+    stage: 0,
+  },
+  {
+    title: "Asynchronous Code",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+    stage: 0,
+  },
+  {
+    title: "Working with APIs",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+    stage: 0,
+  },
+  {
+    title: "Async and Await",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+    stage: 0,
+  },
+  {
+    title: "Project: Weather App",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+    stage: 0,
+  },
+  {
+    title: "Testing Basics",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+    stage: 0,
+  },
+  {
+    title: "Project: Testing Practice",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript",
+    stage: 0,
+  },
+  {
+    title: "Passing Data Between Components",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+    stage: 1,
+  },
+  {
+    title: "Keys In React",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+    stage: 1,
+  },
+  {
+    title: "Introduction To State",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+    stage: 1,
+  },
+  {
+    title: "More On State",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+    stage: 1,
+  },
+  {
+    title: "How To Deal With Side Effects",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+    stage: 1,
+  },
+  {
+    title: "Project: Memory Card",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+    stage: 1,
+  },
+  {
+    title: "Introduction To React Testing",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+    stage: 1,
+  },
+  {
+    title: "Mocking Callbacks And Components",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+    stage: 1,
+  },
+  {
+    title: "React Router",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+    stage: 1,
+  },
+  {
+    title: "Fetching Data In React",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+    stage: 1,
+  },
+  {
+    title: "Project: Shopping Cart",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+    stage: 1,
+  },
+  {
+    title: "Databases",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/databases",
+    stage: 2,
+  },
+  {
+    title: "Databases and SQL",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/databases",
+    stage: 2,
+  },
+  {
+    title: "Project: SQL Zoo",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/databases",
+    stage: 2,
+  },
+  {
+    title: "Introduction to the Back End",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 3,
+  },
+  {
+    title: "Introduction: What is NodeJS?",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 3,
+  },
+  {
+    title: "Getting Started",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 3,
+  },
+  {
+    title: "Debugging Node",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 3,
+  },
+  {
+    title: "Project: Basic Informational Site",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 3,
+  },
+  {
+    title: "Environment Variables",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 3,
+  },
+  {
+    title: "Introduction to Frameworks",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 4,
+  },
+  {
+    title: "Introduction to Express",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 4,
+  },
+  {
+    title: "Routes",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 4,
+  },
+  {
+    title: "Controllers",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 4,
+  },
+  {
+    title: "Views",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 4,
+  },
+  {
+    title: "Project: Mini Message Board",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 4,
+  },
+  {
+    title: "Forms and Data Handling",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 5,
+  },
+  {
+    title: "Installing PostgreSQL",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 5,
+  },
+  {
+    title: "Using PostgreSQL",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 5,
+  },
+  {
+    title: "Project: Inventory Application",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 5,
+  },
+  {
+    title: "Authentication Basics",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 6,
+  },
+  {
+    title: "Project: Members Only",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 6,
+  },
+  {
+    title: "Prisma ORM",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 7,
+  },
+  {
+    title: "Project: File Uploader",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 7,
+  },
+  {
+    title: "API Basics",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 8,
+  },
+  {
+    title: "API Security",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 8,
+  },
+  {
+    title: "Project: Blog API",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 8,
+  },
+  {
+    title: "Testing Routes and Controllers",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 9,
+  },
+  {
+    title: "Testing Database Operations",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 9,
+  },
+  {
+    title: "Project: Messaging App",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 10,
+  },
+  {
+    title: "Deployment",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 11,
+  },
+  {
+    title: "Conclusion",
+    url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    stage: 11,
+  },
+];
+const odinKey = "interview-helper-odin-v2";
+let odinState = JSON.parse(
+  localStorage.getItem(odinKey) || '{"done":{},"notes":{}}',
+);
+if (!localStorage.getItem(odinKey)) {
+  const previous = JSON.parse(
+      localStorage.getItem("interview-helper-odin-v1") ||
+        '{"done":{},"notes":{}}',
+    ),
+    previousLessons = [
+      {
+        title: "Databases",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/databases",
+        stage: 0,
+      },
+      {
+        title: "Databases and SQL",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/databases",
+        stage: 0,
+      },
+      {
+        title: "Project: SQL Zoo",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/databases",
+        stage: 0,
+      },
+      {
+        title: "Introduction to the Back End",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 1,
+      },
+      {
+        title: "Introduction: What is NodeJS?",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 1,
+      },
+      {
+        title: "Getting Started",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 1,
+      },
+      {
+        title: "Debugging Node",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 1,
+      },
+      {
+        title: "Project: Basic Informational Site",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 1,
+      },
+      {
+        title: "Environment Variables",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 1,
+      },
+      {
+        title: "Introduction to Frameworks",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 2,
+      },
+      {
+        title: "Introduction to Express",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 2,
+      },
+      {
+        title: "Routes",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 2,
+      },
+      {
+        title: "Controllers",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 2,
+      },
+      {
+        title: "Views",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 2,
+      },
+      {
+        title: "Project: Mini Message Board",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 2,
+      },
+      {
+        title: "Forms and Data Handling",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 3,
+      },
+      {
+        title: "Installing PostgreSQL",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 3,
+      },
+      {
+        title: "Using PostgreSQL",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 3,
+      },
+      {
+        title: "Project: Inventory Application",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 3,
+      },
+      {
+        title: "Authentication Basics",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 4,
+      },
+      {
+        title: "Project: Members Only",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 4,
+      },
+      {
+        title: "Prisma ORM",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 5,
+      },
+      {
+        title: "Project: File Uploader",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 5,
+      },
+      {
+        title: "Passing Data Between Components",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+        stage: 6,
+      },
+      {
+        title: "Keys In React",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+        stage: 6,
+      },
+      {
+        title: "Introduction To State",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+        stage: 6,
+      },
+      {
+        title: "More On State",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+        stage: 6,
+      },
+      {
+        title: "How To Deal With Side Effects",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+        stage: 6,
+      },
+      {
+        title: "Project: Memory Card",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+        stage: 6,
+      },
+      {
+        title: "Introduction To React Testing",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+        stage: 7,
+      },
+      {
+        title: "Mocking Callbacks And Components",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+        stage: 7,
+      },
+      {
+        title: "React Router",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+        stage: 7,
+      },
+      {
+        title: "Fetching Data In React",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+        stage: 7,
+      },
+      {
+        title: "Project: Shopping Cart",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/react",
+        stage: 7,
+      },
+      {
+        title: "API Basics",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 8,
+      },
+      {
+        title: "API Security",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 8,
+      },
+      {
+        title: "Project: Blog API",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 8,
+      },
+      {
+        title: "Testing Routes and Controllers",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 9,
+      },
+      {
+        title: "Testing Database Operations",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 9,
+      },
+      {
+        title: "Project: Messaging App",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 10,
+      },
+      {
+        title: "Deployment",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 11,
+      },
+      {
+        title: "Conclusion",
+        url: "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+        stage: 11,
+      },
+    ];
+  previousLessons.forEach((l, i) => {
+    const n = odinLessons.findIndex(
+      (x) => x.title === l.title && x.url === l.url,
+    );
+    if (n >= 0) {
+      if (previous.done[i]) odinState.done[n] = true;
+      if (previous.notes[i]) odinState.notes[n] = previous.notes[i];
+    }
+  });
+  localStorage.setItem(odinKey, JSON.stringify(odinState));
+}
+
+const pythonLessons = [
+  ["Exceptions — lesson", "https://cs50.harvard.edu/python/weeks/3/", "lesson"],
+  ["Fuel Gauge", "https://cs50.harvard.edu/python/psets/3/fuel/", "problem"],
+  [
+    "Libraries — lesson (modules, pip, APIs and JSON)",
+    "https://cs50.harvard.edu/python/weeks/4/",
+    "lesson",
+  ],
+  ["Emojize", "https://cs50.harvard.edu/python/psets/4/emojize/", "problem"],
+  [
+    "Bitcoin Price Index",
+    "https://cs50.harvard.edu/python/psets/4/bitcoin/",
+    "problem",
+  ],
+  ["Unit Tests — lesson", "https://cs50.harvard.edu/python/weeks/5/", "lesson"],
+  [
+    "Refueling",
+    "https://cs50.harvard.edu/python/psets/5/test_fuel/",
+    "problem",
+  ],
+  ["File I/O — lesson", "https://cs50.harvard.edu/python/weeks/6/", "lesson"],
+  [
+    "Lines of Code",
+    "https://cs50.harvard.edu/python/psets/6/lines/",
+    "problem",
+  ],
+  ["Pizza Py", "https://cs50.harvard.edu/python/psets/6/pizza/", "problem"],
+  [
+    "Scourgify",
+    "https://cs50.harvard.edu/python/psets/6/scourgify/",
+    "problem",
+  ],
+];
+const jsdenQuestions = [
+  {
+    title: "var, let, and const Differences",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/core-js-questions/var-let-const-differences",
+  },
+  {
+    title: "Explain Hoisting",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/core-js-questions/explain-hoisting",
+  },
+  {
+    title: "Scope in JavaScript",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/core-js-questions/scope-in-javascript",
+  },
+  {
+    title: "Promises",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/async-questions/promises",
+  },
+  {
+    title: "Async Await",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/async-questions/async-await",
+  },
+  {
+    title: "Closures",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/async-questions/closures",
+  },
+  {
+    title: "Event Loop",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/async-questions/event-loop",
+  },
+  {
+    title: "Explain useState hook",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/react-interview-questions/explain-usestate",
+  },
+  {
+    title: "Explain useEffect hook",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/react-interview-questions/explain-useeffect",
+  },
+  {
+    title: "What are controlled components?",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/react-interview-questions/controlled-components",
+  },
+  {
+    title: "What is the key prop?",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/react-interview-questions/what-is-key-prop",
+  },
+  {
+    title: "What is React Router?",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/react-interview-questions/what-is-react-router",
+  },
+  {
+    title: "What is Middleware in Node.js?",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/nodejs-interview-questions/nodejs-middleware",
+  },
+  {
+    title: "require() vs import in Node.js",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/nodejs-interview-questions/nodejs-require-vs-import",
+  },
+  {
+    title: "Environment Variables & Configuration",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/nodejs-interview-questions/nodejs-env-variables",
+  },
+  {
+    title: "Error Handling Best Practices in Node.js",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/nodejs-interview-questions/nodejs-error-handling",
+  },
+  {
+    title: "SQL vs NoSQL Databases",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/database-interview-questions/db-sql-vs-nosql",
+  },
+  {
+    title: "How do Database Indexes Work?",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/database-interview-questions/db-indexing",
+  },
+  {
+    title: "Explain ACID Properties",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/database-interview-questions/db-acid-properties",
+  },
+  {
+    title: "Database Normalization (1NF, 2NF, 3NF)",
+    url: "https://jsden.com/courses/javascript-core/modules/interview-questions/database-interview-questions/db-normalization",
+  },
+];
+const extraKey = "interview-helper-extra-tracks-v1";
+let extraState = JSON.parse(
+  localStorage.getItem(extraKey) || '{"python":0,"jsden":0,"notes":{}}',
+);
+let cs50State = JSON.parse(
+  localStorage.getItem("interview-helper-cs50p-v1") || '{"index":0}',
+);
+function saveCS50() {
+  localStorage.setItem("interview-helper-cs50p-v1", JSON.stringify(cs50State));
+  renderToday();
+  renderScheduleTasks();
+}
+function saveExtra() {
+  localStorage.setItem(extraKey, JSON.stringify(extraState));
+  renderToday();
+  renderScheduleTasks();
+}
+function extraAssignment(kind) {
+  if (kind === "python") {
+    const l = pythonLessons[cs50State.index];
+    if (!l)
+      return {
+        title: "CS50P selected track complete",
+        kind,
+        finished: true,
+        url: "https://cs50.harvard.edu/python/",
+        steps: [
+          "You have completed the selected lessons and problems. Revisit any topic through the course page.",
+        ],
+        done: "Selected track finished.",
+      };
+    const problem = l[2] === "problem";
+    return {
+      title: "CS50P: " + l[0],
+      kind,
+      url: l[1],
+      steps: problem
+        ? [
+            "Open the problem and follow Before You Begin in CS50’s workspace.",
+            "Build the program; run How to Test and check50 from the problem page.",
+            "Fix failing checks, then mark complete here.",
+          ]
+        : [
+            "Read Notes or watch the lecture; try its examples in CS50’s workspace.",
+            "Continue next session if needed; mark complete after working through the examples.",
+          ],
+      done: problem
+        ? "The problem's manual checks and check50 tests pass."
+        : "You have completed the lesson and can follow its examples.",
+      problem,
+    };
+  }
+  const batch = jsdenQuestions.slice(extraState.jsden, extraState.jsden + 3);
+  return {
+    title: batch.length
+      ? "JS Den: " + batch.map((q) => q.title).join(" · ")
+      : "JS Den review",
+    kind,
+    finished: !batch.length,
+    url: "https://jsden.com/interview-prep",
+    questionLinks: batch,
+    steps: [
+      "Open the exact question links below. Answer aloud before reading the explanation.",
+      "Compare your answer with JS Den and try a small example when useful. Work on up to three questions per session.",
+      "Mark complete when this batch is reviewed. Unfinished questions remain selected.",
+    ],
+    done: "You attempted and checked the selected questions.",
+  };
+}
+
+const weekdays = [
+  {
+    name: "Monday",
+    focus: "Algorithms, JS Den and Python",
+    minutes: 120,
+    tasks: [
+      [15, "Spoken flashcards", "Due reviews first.", "srs"],
+      [45, "LeetCode in Python", "Next unfinished coding problem.", "code"],
+      [30, "JS Den", "Review the next question batch.", "jsden"],
+      [30, "Practical Python", "Next unfinished practical lesson.", "python"],
+    ],
+  },
+  {
+    name: "Tuesday",
+    focus: "Odin full-stack development",
+    minutes: 120,
+    tasks: [
+      [15, "Spoken flashcards", "Due reviews first.", "srs"],
+      [
+        105,
+        "Odin lesson / project",
+        "Next unfinished course assignment.",
+        "odin",
+      ],
+    ],
+  },
+  {
+    name: "Wednesday",
+    focus: "Algorithms, JS Den and Python",
+    minutes: 120,
+    tasks: [
+      [15, "Spoken flashcards", "Due reviews first.", "srs"],
+      [45, "LeetCode in Python", "Next unfinished coding problem.", "code"],
+      [30, "JS Den", "Review the next question batch.", "jsden"],
+      [30, "Practical Python", "Next unfinished practical lesson.", "python"],
+    ],
+  },
+  {
+    name: "Thursday",
+    focus: "Odin full-stack development",
+    minutes: 120,
+    tasks: [
+      [15, "Spoken flashcards", "Due reviews first.", "srs"],
+      [
+        105,
+        "Odin lesson / project",
+        "Next unfinished course assignment.",
+        "odin",
+      ],
+    ],
+  },
+  {
+    name: "Friday",
+    focus: "Algorithms, JS Den and Python",
+    minutes: 120,
+    tasks: [
+      [15, "Spoken flashcards", "Due reviews first.", "srs"],
+      [45, "LeetCode in Python", "Next unfinished coding problem.", "code"],
+      [30, "JS Den", "Review the next question batch.", "jsden"],
+      [30, "Practical Python", "Next unfinished practical lesson.", "python"],
+    ],
+  },
+  {
+    name: "Saturday",
+    focus: "Odin full-stack development",
+    minutes: 180,
+    tasks: [
+      [30, "Spoken flashcards", "Due reviews first.", "srs"],
+      [
+        150,
+        "Odin project work",
+        "Continue the same unfinished project; take breaks within this time.",
+        "odin",
+      ],
+    ],
+  },
+  {
+    name: "Sunday",
+    focus: "Rest",
+    minutes: 0,
+    tasks: [[0, "Rest", "No required work.", "rest"]],
+  },
+];
+const adjustments = {
+  1: [
+    "Attempt one easy and one medium before solutions.",
+    "Prioritize scope, equality, objects and core SQL.",
+    "Set up the error log.",
+  ],
+  2: [
+    "Favor two pointers and sliding windows.",
+    "Focus on promises and joins.",
+    "Explain every answer aloud once.",
+  ],
+  3: [
+    "Favor linked lists and binary search.",
+    "Trace one HTTP request end to end.",
+    "Study generators and exceptions.",
+  ],
+  4: [
+    "Favor trees and recursion.",
+    "Add validation and a transaction.",
+    "Explain index tradeoffs.",
+  ],
+  5: [
+    "Favor heaps.",
+    "Write unit, integration and end-to-end tests.",
+    "Practice window functions.",
+  ],
+  6: [
+    "Favor graphs and traversal.",
+    "Practice TypeScript narrowing.",
+    "Explain idempotency and retries.",
+  ],
+  7: [
+    "Favor intervals and greedy reasoning.",
+    "Explain React rendering and effects.",
+    "Create stable selectors.",
+  ],
+  8: [
+    "Mix prior patterns under time limits.",
+    "Sketch caches, queues and rate limits.",
+    "Improve one backend project.",
+  ],
+  9: [
+    "Use medium problems from weak patterns.",
+    "Build one validated batch step.",
+    "Improve a project README.",
+  ],
+  10: [
+    "Run two 25-minute screens.",
+    "Narrate one SQL case.",
+    "Keep system design junior-sized.",
+  ],
+  11: [
+    "Run a complete mock.",
+    "Prepare bug, ownership and learning stories.",
+    "Repair repeated misses only.",
+  ],
+  12: [
+    "Use targeted review only.",
+    "Run one final mock early.",
+    "Reduce load before interviews.",
+  ],
+};
+function card(
+  id,
+  week,
+  category,
+  level,
+  bank,
+  ref,
+  q,
+  direct,
+  deep,
+  example,
+  trap,
+) {
+  return {
+    id: id,
+    week: week,
+    category: category,
+    level: level,
+    bank: bank,
+    ref: ref,
+    q: q,
+    direct: direct,
+    deep: deep,
+    example: example,
+    trap: trap,
+  };
+}
+const cards = [
+  card(
+    "js-equality",
+    1,
+    "Software",
+    "Junior",
+    "jsBank",
+    "mdnEquality",
+    "What is the difference between == and === in JavaScript?",
+    "Strict equality does not coerce operand types; loose equality may convert values before comparing them.",
+    "With ===, values of different types are unequal. With ==, JavaScript follows abstract equality conversion rules first. Use strict equality by default and loose equality only when the coercion is intentional.",
+    "0 == false is true after coercion; 0 === false is false because number and boolean are different types.",
+    "Saying only that === checks value and type hides object identity, NaN and signed-zero details.",
+  ),
+  card(
+    "js-scope",
+    1,
+    "Software",
+    "Junior",
+    "jsBank",
+    "mdnClosure",
+    "What is lexical scope?",
+    "Names are resolved according to where code is written, not where a function is called.",
+    "A function is created inside a lexical environment. Name lookup starts there and proceeds through outer environments defined by source-code nesting.",
+    "A function returned by createCounter can still access createCounter's count binding.",
+    "Lexical scope is not determined by the function that happened to call the current function.",
+  ),
+  card(
+    "hash-map",
+    1,
+    "Algorithms",
+    "Junior",
+    "leetcode",
+    "python",
+    "Why is hash-table lookup usually O(1), and when can it be worse?",
+    "A hash maps a key to a bucket, giving expected constant-time access with good distribution and capacity.",
+    "Performance depends on hashing, collisions and load factor. Heavy collision concentration can require many comparisons and produce linear worst-case behavior in a basic implementation.",
+    "A Python dictionary normally finds a key without scanning every entry.",
+    "O(1) is expected or amortized, not an unconditional worst-case guarantee.",
+  ),
+  card(
+    "where-having",
+    1,
+    "Data",
+    "Junior",
+    "datalemur",
+    "postgres",
+    "How do WHERE and HAVING differ?",
+    "WHERE filters input rows before grouping; HAVING filters groups after aggregation.",
+    "Use WHERE for row-level conditions and HAVING for conditions involving group results such as COUNT or SUM.",
+    "WHERE status='paid' removes unpaid rows first; HAVING COUNT(*)>=5 keeps groups with five paid rows.",
+    "Putting every condition in HAVING can be invalid or unnecessarily expensive.",
+  ),
+  card(
+    "closure",
+    2,
+    "Software",
+    "Junior",
+    "jsBank",
+    "mdnClosure",
+    "What is a closure?",
+    "A closure is a function together with access to the lexical environment in which it was created.",
+    "The function retains access to referenced outer bindings after the outer function returns. Closures support callbacks, private state and function factories.",
+    "createCounter returns an increment function that keeps using its own count binding.",
+    "Closures capture bindings, not frozen copies of all outer values.",
+  ),
+  card(
+    "event-loop",
+    2,
+    "Software",
+    "Junior–Mid",
+    "jsBank",
+    "mdnLoop",
+    "How do tasks and microtasks affect JavaScript execution order?",
+    "After the current stack finishes, queued microtasks run before the next task.",
+    "Promise reactions and async-function continuations use microtasks. Timers normally schedule tasks. The runtime drains microtasks at defined checkpoints.",
+    "A resolved promise callback normally runs before a setTimeout callback scheduled in the same turn.",
+    "Promise callbacks do not run on a separate JavaScript thread.",
+  ),
+  card(
+    "two-pointers",
+    2,
+    "Algorithms",
+    "Junior",
+    "leetcode",
+    "python",
+    "What signals that a two-pointer technique may fit?",
+    "The problem involves a sequence where two positions can move using an ordering or pairwise invariant.",
+    "Two pointers can replace nested search when input is sorted, when comparing ends, or when maintaining read and write positions. Each movement must safely discard candidates.",
+    "In sorted two-sum, move left right when the sum is too small and right left when it is too large.",
+    "Two pointers are not correct merely because an array has two ends; justify each move.",
+  ),
+  card(
+    "joins",
+    2,
+    "Data",
+    "Junior",
+    "datalemur",
+    "postgres",
+    "When should you use INNER JOIN versus LEFT JOIN?",
+    "INNER JOIN keeps matching rows only; LEFT JOIN preserves every left row and fills unmatched right columns with NULL.",
+    "Choose based on the population you must retain. LEFT JOIN is necessary when unmatched left-side records still matter.",
+    "To find customers without orders, LEFT JOIN orders and filter where the order key is NULL.",
+    "A WHERE condition on the right table can accidentally turn a LEFT JOIN into inner-join behavior.",
+  ),
+  card(
+    "await",
+    2,
+    "Software",
+    "Junior",
+    "jsBank",
+    "mdnPromise",
+    "What happens when an async function reaches await?",
+    "It pauses that function, returns a pending promise and schedules continuation after the awaited value settles.",
+    "await does not block the thread. Remaining code resumes through a later promise reaction while other synchronous work can continue.",
+    "While fetch is awaited, the event loop can process other work.",
+    "Awaiting independent operations sequentially can create unnecessary latency.",
+  ),
+  card(
+    "http-idempotent",
+    3,
+    "Software",
+    "Junior",
+    "frontBank",
+    "mdnHttp",
+    "What does idempotent mean for an HTTP method?",
+    "Repeating the same request has the same intended effect on server state as sending it once.",
+    "Idempotency concerns intended effects, not identical response bodies. GET, PUT and DELETE are defined as idempotent; POST generally is not without application support.",
+    "Repeating the same PUT representation leaves the resource in the same intended state.",
+    "Repeated DELETE requests can return different statuses and still be idempotent.",
+  ),
+  card(
+    "http-status",
+    3,
+    "Software",
+    "Junior",
+    "frontBank",
+    "mdnHttp",
+    "How do 400, 401, 403, 404 and 500 differ?",
+    "400 is a bad request, 401 needs valid authentication, 403 refuses permission, 404 cannot find the resource and 500 is an unexpected server failure.",
+    "Authentication establishes identity; authorization decides permission. Choose the status that matches the failure boundary.",
+    "A signed-in non-admin requesting an admin route normally receives 403.",
+    "401 does not mean authenticated-but-forbidden.",
+  ),
+  card(
+    "binary-search",
+    3,
+    "Algorithms",
+    "Junior",
+    "leetcode",
+    "python",
+    "What invariant should binary search maintain?",
+    "The remaining interval must contain every still-possible answer after each comparison.",
+    "Choose inclusive or half-open bounds and update them consistently. Each comparison must discard only a region proven impossible.",
+    "With inclusive bounds, if a[mid] is too small, set left to mid+1.",
+    "Mixing boundary conventions causes skipped elements or infinite loops.",
+  ),
+  card(
+    "generator",
+    3,
+    "Software",
+    "Junior",
+    "deBank",
+    "python",
+    "Why use a Python generator?",
+    "It produces values lazily instead of materializing the whole sequence.",
+    "Each next call resumes execution at the previous yield. This supports streams and large datasets but is commonly one-pass.",
+    "Process a large CSV record by record instead of building a list of every row.",
+    "Lazy production saves memory but does not make each operation cheap.",
+  ),
+  card(
+    "transaction",
+    4,
+    "Data",
+    "Junior",
+    "datalemur",
+    "pgTx",
+    "Why use a database transaction?",
+    "It groups related statements into one unit that commits or rolls back together.",
+    "Transactions protect invariants when multi-step work fails or overlaps with concurrent work. Isolation controls which concurrent effects are visible.",
+    "Debit one account and credit another in the same transaction.",
+    "Transactions do not fix incorrect business logic, and long transactions increase contention.",
+  ),
+  card(
+    "index",
+    4,
+    "Data",
+    "Junior",
+    "datalemur",
+    "pgIndex",
+    "What does a database index trade?",
+    "It can accelerate reads but costs storage and extra work on inserts, updates and deletes.",
+    "Indexes maintain searchable structures over selected columns. They are valuable for selective filters, joins and ordering, but the optimizer may still prefer a scan.",
+    "An index on users(email) can accelerate login lookup.",
+    "Indexing every column usually wastes space and slows writes.",
+  ),
+  card(
+    "bfs-dfs",
+    4,
+    "Algorithms",
+    "Junior",
+    "leetcode",
+    "python",
+    "How do breadth-first and depth-first traversal differ?",
+    "BFS explores level by level with a queue; DFS follows a branch using recursion or a stack.",
+    "BFS finds shortest edge-count paths in unweighted graphs. DFS is natural for reachability, cycles and exhaustive branch exploration.",
+    "Finding the closest matching node in an unweighted graph is a BFS use.",
+    "DFS does not guarantee the shortest unweighted path.",
+  ),
+  card(
+    "validation",
+    4,
+    "Software",
+    "Junior",
+    "frontBank",
+    "mdnHttp",
+    "Where should API input validation happen?",
+    "Validate untrusted input at the application boundary and keep database constraints as a final guard.",
+    "Boundary validation gives clear client errors before invalid data reaches business logic. Critical invariants should still be enforced by the database.",
+    "Reject malformed input in the API and keep a UNIQUE constraint for a unique field.",
+    "Client-side validation alone is not a security or integrity boundary.",
+  ),
+  card(
+    "test-layers",
+    5,
+    "QA",
+    "Junior",
+    "sdetBank",
+    "pytest",
+    "How do unit, integration and end-to-end tests differ?",
+    "Unit tests isolate small behavior, integration tests exercise collaborating pieces and end-to-end tests validate complete workflows.",
+    "The layers trade scope for speed and diagnostic precision. Use focused tests for most behavior and fewer end-to-end tests for critical journeys.",
+    "Test a parser as a unit, an API with a test database as integration and signup through a browser as end to end.",
+    "Define what is real and replaced; labels alone can be ambiguous.",
+  ),
+  card(
+    "flaky",
+    5,
+    "QA",
+    "Junior–Mid",
+    "sdetBank",
+    "playwright",
+    "What makes an automated test flaky?",
+    "It passes and fails without a relevant product change because some input or dependency is uncontrolled.",
+    "Typical causes include timing assumptions, shared state, unstable selectors, network dependencies and order dependence. Find the nondeterministic boundary instead of hiding it.",
+    "Replace a fixed sleep with an assertion that waits for a visible ready state.",
+    "Retries can conceal a real race or product defect.",
+  ),
+  card(
+    "window",
+    5,
+    "Data",
+    "Junior",
+    "datalemur",
+    "postgres",
+    "How is a window function different from GROUP BY?",
+    "GROUP BY collapses rows; a window function computes across related rows while preserving each row.",
+    "OVER defines the partition and calculation order, enabling ranks, running totals and previous-row comparisons without losing detail.",
+    "ROW_NUMBER() OVER(PARTITION BY customer_id ORDER BY created_at) numbers each customer's orders.",
+    "Window ordering does not guarantee final result order without an outer ORDER BY.",
+  ),
+  card(
+    "heap",
+    5,
+    "Algorithms",
+    "Junior",
+    "leetcode",
+    "python",
+    "When is a heap useful?",
+    "Use it when you repeatedly need the smallest or largest item, a priority queue or a running top-k set.",
+    "A binary heap gives constant-time root access and logarithmic insertion and removal. A size-k heap avoids sorting all values.",
+    "Keep a min-heap of size k to track the k largest values.",
+    "A heap is not fully sorted; only its root has the guaranteed extreme.",
+  ),
+  card(
+    "unknown-any",
+    6,
+    "Software",
+    "Junior",
+    "jsBank",
+    "typescript",
+    "How do TypeScript unknown and any differ?",
+    "Both accept any value, but unknown requires narrowing while any disables most checking.",
+    "unknown is appropriate at uncertain boundaries because operations are rejected until checks establish a safer type. any lets unsafe assumptions spread.",
+    "Treat parsed external data as unknown and check its shape before field access.",
+    "A type assertion is not runtime validation.",
+  ),
+  card(
+    "narrowing",
+    6,
+    "Software",
+    "Junior",
+    "jsBank",
+    "typescript",
+    "What is type narrowing?",
+    "It uses runtime checks and control flow to refine a broad TypeScript type.",
+    "typeof, instanceof, discriminant fields and predicates let the compiler determine which operations are safe in each branch.",
+    "After typeof value==='string', string methods are safe in that branch.",
+    "Truthiness checks can accidentally exclude valid values such as 0 or an empty string.",
+  ),
+  card(
+    "generics",
+    6,
+    "Software",
+    "Junior–Mid",
+    "jsBank",
+    "typescript",
+    "What problem do generics solve?",
+    "They make reusable code preserve relationships between input and output types.",
+    "A type parameter represents a caller-selected type, avoiding information loss to any or broad unions.",
+    "first<T>(items:T[]) returns T or undefined and preserves the element type.",
+    "A generic used only once may add complexity without expressing a relationship.",
+  ),
+  card(
+    "pipeline-idempotent",
+    6,
+    "Data",
+    "Junior–Mid",
+    "deBank",
+    "zoomcamp",
+    "Why should a scheduled pipeline step be idempotent?",
+    "Rerunning the same logical input should not duplicate or corrupt the intended output.",
+    "Schedulers retry and engineers backfill. Stable keys, partition replacement, merges or deduplication make reruns safe.",
+    "Replace a daily partition rather than blindly appending the same rows again.",
+    "Define idempotency around a logical input; output may still change when source data changes.",
+  ),
+  card(
+    "react-render",
+    7,
+    "Software",
+    "Junior",
+    "reactBank",
+    "reactRender",
+    "What causes a React component to render?",
+    "Initial mounting and queued updates to state can trigger rendering; parent and consumed-context updates can also cause work.",
+    "Rendering means React calls component functions to calculate the next UI, then commits only necessary host changes.",
+    "Calling a state setter queues another render.",
+    "Rendering does not mean rewriting the entire DOM.",
+  ),
+  card(
+    "react-key",
+    7,
+    "Software",
+    "Junior",
+    "reactBank",
+    "reactLists",
+    "Why does React need stable keys for lists?",
+    "Keys let React match items between renders so identity and local state stay with the correct item.",
+    "Keys should be unique among siblings and stable across insertion, removal and reordering. Persistent record IDs are usually appropriate.",
+    "Using todo.id preserves a row's edit state when a new item is inserted.",
+    "Array indexes are risky when order can change.",
+  ),
+  card(
+    "react-effect",
+    7,
+    "Software",
+    "Junior–Mid",
+    "reactBank",
+    "reactEffect",
+    "When should you use a React effect?",
+    "Use an effect to synchronize with an external system after rendering.",
+    "Effects fit subscriptions, connections, timers and imperative APIs. Values derived only from current props and state usually belong in render.",
+    "Connect to a chat room when roomId changes and disconnect in cleanup.",
+    "Using effects for every derived value creates extra renders and synchronization bugs.",
+  ),
+  card(
+    "selectors",
+    7,
+    "QA",
+    "Junior",
+    "sdetBank",
+    "playwright",
+    "What makes an end-to-end selector resilient?",
+    "Prefer roles, labels and names or an explicit test contract over layout-dependent selectors.",
+    "User-facing selectors survive CSS and DOM restructuring better than long paths or positional selectors.",
+    "Use getByRole('button',{name:'Save'}) instead of div:nth-child(3)>button.",
+    "Text can still be fragile when it is duplicated or frequently changed.",
+  ),
+  card(
+    "cache",
+    8,
+    "System",
+    "Junior",
+    "systemBank",
+    "systemBank",
+    "What is the hardest part of caching?",
+    "Keeping cached data acceptably fresh and defining misses and failures.",
+    "Define the key, owner, expiration, invalidation, eviction and fallback before adding a cache.",
+    "Cache a product description briefly and invalidate it after an administrative edit.",
+    "A cache changes application consistency behavior; it is not merely faster storage.",
+  ),
+  card(
+    "queue",
+    8,
+    "System",
+    "Junior",
+    "systemBank",
+    "systemBank",
+    "Why put work on a queue?",
+    "It decouples producers from consumers, absorbs bursts and enables asynchronous processing and retries.",
+    "The design must address duplicate delivery, ordering, retries, dead-letter handling and observability.",
+    "An upload API enqueues thumbnail generation instead of holding the request open.",
+    "Consumers should normally be safe if a message is delivered more than once.",
+  ),
+  card(
+    "rate-limit",
+    8,
+    "System",
+    "Junior",
+    "systemBank",
+    "systemBank",
+    "What does rate limiting protect?",
+    "It protects finite capacity and reduces abuse by restricting operations per identity or time window.",
+    "Choose an identity key, algorithm, limit, time basis and response. Token bucket permits controlled bursts.",
+    "Limit password attempts per account and IP and return 429 with retry guidance.",
+    "Rate limiting does not replace authentication or authorization.",
+  ),
+  card(
+    "pagination",
+    8,
+    "System",
+    "Junior–Mid",
+    "systemBank",
+    "systemBank",
+    "Why can cursor pagination be safer than offset pagination?",
+    "A cursor continues from a stable sort position, reducing skips and duplicates as data changes.",
+    "Offset supports page numbers but large offsets can be slow and concurrent writes shift positions. Cursor pagination needs deterministic unique ordering.",
+    "Use created_at plus id as a stable cursor.",
+    "A cursor based only on a non-unique field can still repeat or omit rows.",
+  ),
+  card(
+    "batch-stream",
+    9,
+    "Data",
+    "Junior",
+    "deBank",
+    "zoomcamp",
+    "How do batch and streaming pipelines differ?",
+    "Batch processes bounded data periodically; streaming processes ongoing events with lower latency.",
+    "Streaming adds event time, late arrival, ordering, state and replay concerns. Batch is simpler when scheduled freshness is enough.",
+    "Nightly revenue is batch; near-real-time fraud detection consumes a stream.",
+    "Streaming is not automatically better; lower latency adds complexity.",
+  ),
+  card(
+    "data-quality",
+    9,
+    "Data",
+    "Junior",
+    "deBank",
+    "zoomcamp",
+    "What data-quality checks belong near a pipeline boundary?",
+    "Check schema, required values, uniqueness, ranges, references, volume and freshness.",
+    "Bad data should fail, quarantine or trigger a visible warning rather than load silently. Check both rows and dataset-level changes.",
+    "Reject a file with missing required columns and alert on an abnormal row-count drop.",
+    "Schema validity does not prove semantic correctness.",
+  ),
+  card(
+    "lineage",
+    9,
+    "Data",
+    "Junior",
+    "deBank",
+    "zoomcamp",
+    "What is data lineage useful for?",
+    "It records where data came from, how it changed and what depends on it.",
+    "Lineage supports impact analysis, incident debugging, governance and trust across datasets and transformations.",
+    "Before changing a source column, lineage identifies affected models and dashboards.",
+    "Manual lineage that is not maintained becomes misleading.",
+  ),
+  card(
+    "star-schema",
+    9,
+    "Data",
+    "Junior–Mid",
+    "deBank",
+    "postgres",
+    "What is a star schema?",
+    "It places measurable events in a fact table connected to descriptive dimensions.",
+    "Facts contain measures and foreign keys; dimensions describe entities such as customer, product and date. Grain must be explicit.",
+    "An order_line fact links to product, customer and date dimensions.",
+    "Mixing grains in one fact table causes double counting.",
+  ),
+  card(
+    "sliding-window",
+    10,
+    "Algorithms",
+    "Junior",
+    "leetcode",
+    "python",
+    "What recognition cue suggests a sliding-window solution?",
+    "Look for a contiguous range whose state can be updated as either boundary moves.",
+    "Fixed windows maintain a size; variable windows expand and shrink while preserving a condition, avoiding recomputation of every subarray.",
+    "Find the longest substring without repeats by moving the left boundary past duplicates.",
+    "Sliding windows usually do not fit non-contiguous selections.",
+  ),
+  card(
+    "dynamic-programming",
+    10,
+    "Algorithms",
+    "Junior–Mid",
+    "top150",
+    "python",
+    "What suggests a dynamic-programming solution?",
+    "The problem has overlapping subproblems and an answer built from smaller states.",
+    "Define the state, recurrence, base cases and evaluation order before coding. Memoization is top-down; tabulation is bottom-up.",
+    "For climbing stairs, ways[i]=ways[i-1]+ways[i-2].",
+    "Do not start with a table before defining what one state means.",
+  ),
+  card(
+    "mocks",
+    10,
+    "QA",
+    "Junior",
+    "sdetBank",
+    "pytest",
+    "What is the difference between a mock, stub and fake?",
+    "A stub returns controlled data, a mock verifies interactions and a fake is a simplified working implementation.",
+    "Terminology varies, so explain the behavior replaced and why. Doubles help at costly or nondeterministic boundaries.",
+    "Stub a gateway response, mock an audit call and use an in-memory repository as a fake.",
+    "Over-mocking can make tests pass while the real integration is broken.",
+  ),
+  card(
+    "api-test",
+    10,
+    "QA",
+    "Junior",
+    "sdetBank",
+    "playwright",
+    "What should an API test validate besides the status code?",
+    "Validate the response contract, important data, side effects, errors and relevant headers.",
+    "Cover happy paths, invalid inputs, authorization, boundaries and persistence with controlled independent data.",
+    "After POST /users, assert 201, response fields, persistence and duplicate-email behavior.",
+    "A 200 response can still contain the wrong payload or omit the promised state change.",
+  ),
+  card(
+    "replication-sharding",
+    11,
+    "System",
+    "Junior–Mid",
+    "systemBank",
+    "systemBank",
+    "How do replication and sharding solve different problems?",
+    "Replication copies data across nodes; sharding divides different data across nodes.",
+    "Replication improves read capacity and availability but adds consistency concerns. Sharding increases total capacity but complicates routing and cross-shard work.",
+    "Read replicas serve reports while customer-based shards divide the primary dataset.",
+    "Replicas are not independent shards, and shards still need redundancy.",
+  ),
+  card(
+    "eventual-consistency",
+    11,
+    "System",
+    "Junior",
+    "systemBank",
+    "systemBank",
+    "What is eventual consistency?",
+    "Replicas or derived views may temporarily disagree after a write but converge later.",
+    "It trades immediate guarantees for availability, latency or asynchronous propagation. The product must tolerate stale reads.",
+    "A follower count may lag briefly after a follow event.",
+    "Eventual does not mean unbounded or unreliable; convergence still needs a mechanism.",
+  ),
+  card(
+    "project-story",
+    11,
+    "Behavioral",
+    "Junior",
+    "behaviorBank",
+    "behaviorBank",
+    "How should you explain a personal software project?",
+    "Lead with the problem, your responsibility, architecture, hardest decision and result.",
+    "Make your reasoning visible: challenge, alternatives, validation and what you would improve. Keep setup brief.",
+    "Use an Electron, Python or Rust project and point to a bug fixed or workflow improved.",
+    "Do not spend the answer listing libraries without decisions or impact.",
+  ),
+  card(
+    "bug-story",
+    11,
+    "Behavioral",
+    "Junior",
+    "behaviorBank",
+    "behaviorBank",
+    "Tell me about a difficult bug you diagnosed.",
+    "Describe the symptom, impact, evidence, hypotheses, root cause, fix and prevention.",
+    "A strong answer demonstrates disciplined investigation rather than luck and explains how the fix was verified.",
+    "Choose a real project bug where logs or a minimal reproduction changed your understanding.",
+    "Avoid saying only that you searched online or changed code until it worked.",
+  ),
+  card(
+    "ownership",
+    11,
+    "Behavioral",
+    "Junior",
+    "behaviorBank",
+    "behaviorBank",
+    "What demonstrates ownership in a junior-level answer?",
+    "Notice a meaningful problem, clarify the goal, complete the work and validate the outcome.",
+    "Show initiative within appropriate boundaries, communicate risk, ask for context and follow through after implementation.",
+    "Automate a repeated manual step and verify that the new workflow remains reliable.",
+    "Ownership does not mean working alone or refusing help.",
+  ),
+  card(
+    "learning",
+    11,
+    "Behavioral",
+    "Junior",
+    "behaviorBank",
+    "behaviorBank",
+    "Tell me about a time you learned something quickly.",
+    "State the goal, identify high-value knowledge, apply it immediately and show the result.",
+    "Interviewers want evidence of learning velocity, not a list of tutorials. Explain decomposition, testing and correction.",
+    "Describe learning enough Rust and Slint to implement a specific project feature.",
+    "Do not claim mastery after brief exposure.",
+  ),
+  card(
+    "failure",
+    12,
+    "Behavioral",
+    "Junior",
+    "behaviorBank",
+    "behaviorBank",
+    "How should you answer a question about failure?",
+    "Choose a real mistake, take responsibility and explain the changed behavior that followed.",
+    "Spend more time on diagnosis, repair and prevention than on excuses or excessive self-criticism.",
+    "A rushed change caused a regression; you restored behavior, added a test and changed the checklist.",
+    "Avoid a disguised strength such as caring too much.",
+  ),
+  card(
+    "conflict",
+    12,
+    "Behavioral",
+    "Junior",
+    "behaviorBank",
+    "behaviorBank",
+    "How should you discuss a technical disagreement?",
+    "Focus on the shared goal, evidence, respectful communication and decision process.",
+    "Explain both constraints fairly, propose a test or criterion and support the final direction.",
+    "Compare two approaches with a small prototype and decide using maintainability evidence.",
+    "Do not portray the other person as incompetent or make the story about winning.",
+  ),
+  card(
+    "unknown",
+    12,
+    "Behavioral",
+    "Junior",
+    "behaviorBank",
+    "behaviorBank",
+    "What should you do when you cannot fully answer a technical question?",
+    "State what you know, clarify uncertainty, reason from fundamentals and explain verification.",
+    "Separate confirmed facts from hypotheses. Interviewers can evaluate honest problem solving even when recall is incomplete.",
+    "Say you do not recall an exact method name, then describe the operation and where you would confirm it.",
+    "Stopping at 'I don't know' wastes the chance to demonstrate reasoning.",
+  ),
+  card(
+    "null-sql",
+    12,
+    "Data",
+    "Junior",
+    "datalemur",
+    "postgres",
+    "How does SQL NULL affect comparisons?",
+    "NULL represents unknown or missing, so ordinary comparisons produce unknown rather than true.",
+    "Use IS NULL or IS NOT NULL. Three-valued logic affects WHERE, joins and NOT IN behavior.",
+    "WHERE deleted_at=NULL matches nothing; use IS NULL.",
+    "NOT IN can surprise when its subquery contains NULL; NOT EXISTS is often safer.",
+  ),
+];
+const resources = [
+  [
+    "JS Den Interview Prep",
+    "Question bank",
+    "Software",
+    "Scheduled Monday, Wednesday and Friday: verified question links and personal review notes.",
+    "jsden",
+  ],
+  [
+    "CS50P Python",
+    "Course",
+    "Software",
+    "Lessons and checked programming problems in CS50’s coding environment.",
+    "pythonFiles",
+  ],
+  [
+    "CS50P File I/O",
+    "Course",
+    "Data",
+    "File and CSV lessons with programming problem sets.",
+    "pythonData",
+  ],
+  [
+    "CS50 coding environment",
+    "Technical reference",
+    "Software",
+    "Preconfigured browser workspace for CS50P and check50.",
+    "pythonVenv",
+  ],
+  [
+    "The Odin Project: Databases",
+    "Course",
+    "Data",
+    "Main track: relational databases and SQL.",
+    "odinDb",
+  ],
+  [
+    "The Odin Project: NodeJS",
+    "Course",
+    "Software",
+    "Main track: Express, PostgreSQL, authentication, APIs and testing.",
+    "odinNode",
+  ],
+  [
+    "The Odin Project: React",
+    "Course",
+    "Software",
+    "Main track: effects, routing, fetching and tests.",
+    "odinReact",
+  ],
+  [
+    "GreatFrontEnd JavaScript",
+    "Question bank",
+    "Software",
+    "Curated JavaScript interview questions with explanations and coding practice.",
+    "jsBank",
+  ],
+  [
+    "GreatFrontEnd React",
+    "Question bank",
+    "Software",
+    "Public React interview-question collection.",
+    "reactBank",
+  ],
+  [
+    "Front End Interview Handbook",
+    "Question bank",
+    "Software",
+    "Frontend quiz, coding and system-design preparation.",
+    "frontBank",
+  ],
+  [
+    "LeetCode 75",
+    "Question bank",
+    "Algorithms",
+    "A contained set of essential coding-interview problems.",
+    "leetcode",
+  ],
+  [
+    "Top Interview 150",
+    "Question bank",
+    "Algorithms",
+    "A broader set of classic interview problems.",
+    "top150",
+  ],
+  [
+    "DataLemur",
+    "Question bank",
+    "Data",
+    "Company-tagged SQL and data interview problems.",
+    "datalemur",
+  ],
+  [
+    "Data Engineering Questions",
+    "Question bank",
+    "Data",
+    "Hands-on data-engineering question collection.",
+    "deBank",
+  ],
+  [
+    "System Design Primer",
+    "Question bank",
+    "System",
+    "Open-source study guide, questions, solutions and Anki decks.",
+    "systemBank",
+  ],
+  [
+    "SDET Interview Catalog",
+    "Question bank",
+    "QA",
+    "Testing and automation question collection.",
+    "sdetBank",
+  ],
+  [
+    "Tech Interview Handbook",
+    "Question bank",
+    "Behavioral",
+    "Common software-engineering behavioral prompts.",
+    "behaviorBank",
+  ],
+  [
+    "MDN JavaScript Guide",
+    "Technical reference",
+    "Software",
+    "Authoritative JavaScript and browser documentation.",
+    "mdn",
+  ],
+  [
+    "TypeScript Handbook",
+    "Technical reference",
+    "Software",
+    "Official narrowing and type-system guidance.",
+    "typescript",
+  ],
+  [
+    "React Documentation",
+    "Technical reference",
+    "Software",
+    "Official rendering, state and effect explanations.",
+    "reactRender",
+  ],
+  [
+    "Python Documentation",
+    "Technical reference",
+    "Algorithms",
+    "Official language tutorial and reference.",
+    "python",
+  ],
+  [
+    "PostgreSQL Documentation",
+    "Technical reference",
+    "Data",
+    "Official query, transaction and indexing documentation.",
+    "postgres",
+  ],
+  [
+    "Playwright Best Practices",
+    "Technical reference",
+    "QA",
+    "Official guidance for reliable browser tests.",
+    "playwright",
+  ],
+  [
+    "pytest Documentation",
+    "Technical reference",
+    "QA",
+    "Official fixture and testing documentation.",
+    "pytest",
+  ],
+  [
+    "Local Python + DuckDB",
+    "Hands-on docs",
+    "Data",
+    "Read CSV, JSON and Parquet locally. No account or cloud warehouse needed.",
+    "duckdb",
+  ],
+  [
+    "dbt local workshop",
+    "Workshop",
+    "Data",
+    "Use Jaffle Shop with DuckDB: SQL models, dependencies, tests and documentation. Local installation required; no enrollment.",
+    "dbt",
+  ],
+  [
+    "dbt data tests",
+    "Reference",
+    "Data",
+    "Check uniqueness, required values and relationships.",
+    "dbtTests",
+  ],
+  [
+    "MongoDB modeling",
+    "Reference",
+    "Data",
+    "Optional document-store extension: embedding, references and query-driven design.",
+    "mongo",
+  ],
+  [
+    "Airflow concepts",
+    "Reference",
+    "Data",
+    "Read about scheduling and dependencies. Running Airflow is optional.",
+    "zoomcamp",
+  ],
+  [
+    "Full Stack Open",
+    "Course",
+    "Software",
+    "React, Node, APIs, testing and databases.",
+    "fullstack",
+  ],
+];
+
+let selectedWeek = 1,
+  selectedDay = 0,
+  queue = [],
+  current = null,
+  timerSeconds = 90,
+  timerHandle = null;
+const progressKey = "interview-helper-odin-blocks-v1",
+  startKey = "interview-helper-start-v1",
+  srsKey = "interview-helper-srs-v1",
+  customKey = "interview-helper-custom-cards-v1",
+  errorsKey = "interview-helper-errors-v1";
+let completed = JSON.parse(localStorage.getItem(progressKey) || "{}");
+const completionTitles = JSON.parse(
+  localStorage.getItem("interview-helper-completion-titles-v1") || "{}",
+);
+let srs = JSON.parse(localStorage.getItem(srsKey) || "{}"),
+  custom = JSON.parse(localStorage.getItem(customKey) || "[]"),
+  errors = JSON.parse(localStorage.getItem(errorsKey) || "[]");
+function allCards() {
+  return cards.concat(custom);
+}
+function stateFor(c) {
+  return (
+    srs[c.id] || {
+      due: 0,
+      interval: 0,
+      ease: 2.5,
+      reps: 0,
+      reviews: 0,
+      lapses: 0,
+    }
+  );
+}
+function isDue(c) {
+  return stateFor(c).due <= Date.now();
+}
+function key(w, d, i) {
+  return "w" + w + "-d" + d + "-t" + i;
+}
+function perWeek() {
+  return weekdays.reduce(function (n, d) {
+    return (
+      n +
+      d.tasks.filter(function (t) {
+        return t[0] > 0;
+      }).length
+    );
+  }, 0);
+}
+function totalTasks() {
+  return 12 * perWeek();
+}
+function doneCount() {
+  return Object.values(completed).filter(Boolean).length;
+}
+function reviewCount() {
+  return Object.keys(srs).reduce(function (n, k) {
+    return n + (srs[k].reviews || 0);
+  }, 0);
+}
+function dueCount() {
+  return scheduledCards().length;
+}
+function localDate(now = new Date()) {
+  return [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
+}
+function studyTasks() {
+  const out = [];
+  for (let w = 1; w <= 12; w++)
+    for (let d = 0; d < 6; d++)
+      weekdays[d].tasks.forEach((t, i) =>
+        out.push({ w, d, i, id: key(w, d, i), minutes: t[0] }),
+      );
+  return out;
+}
+function currentLesson() {
+  return odinLessons.findIndex((l, i) => !odinState.done[i]);
+}
+function position(now = new Date()) {
+  const idx = currentLesson();
+  return {
+    week: idx < 0 ? 12 : odinLessons[idx].stage + 1,
+    day: (now.getDay() + 6) % 7,
+    started: true,
+  };
+}
+function persistOdin() {
+  localStorage.setItem(odinKey, JSON.stringify(odinState));
+  renderPlanner();
+  renderToday();
+  renderAllProgress();
+}
+function reviewPool() {
+  const stage = position().week - 1,
+    ids = odinStages.slice(0, stage + 1).flatMap((x) => x[4].split(" "));
+  return allCards().filter(
+    (c) =>
+      ids.includes(c.id) ||
+      c.category === "Algorithms" ||
+      c.category === "Personal" ||
+      c.level === "Personal",
+  );
+}
+function scheduledCards() {
+  const all = allCards(),
+    due = all
+      .filter((c) => stateFor(c).reviews > 0 && isDue(c))
+      .sort((a, b) => stateFor(a).due - stateFor(b).due),
+    date = localDate();
+  let ledger = JSON.parse(
+    localStorage.getItem("interview-helper-new-cards-v1") || "null",
+  );
+  if (!ledger || ledger.date !== date) {
+    ledger = {
+      date,
+      ids: reviewPool()
+        .filter((c) => !stateFor(c).reviews)
+        .slice(0, 5)
+        .map((c) => c.id),
+    };
+    localStorage.setItem(
+      "interview-helper-new-cards-v1",
+      JSON.stringify(ledger),
+    );
+  }
+  return due.concat(
+    all.filter((c) => ledger.ids.includes(c.id) && !stateFor(c).reviews),
+  );
+}
+function dailyPlan(now = new Date()) {
+  const d = (now.getDay() + 6) % 7;
+  return d === 6
+    ? []
+    : weekdays[d].tasks.map((t, i) => ({
+        w: 1,
+        d,
+        i,
+        id: localDate(now) + "-" + t[3],
+        minutes: t[0],
+      }));
+}
+function toast(t) {
+  const el = document.getElementById("toast");
+  el.textContent = t;
+  el.classList.add("show");
+  clearTimeout(toast.h);
+  toast.h = setTimeout(function () {
+    el.classList.remove("show");
+  }, 1800);
+}
+function go(view) {
+  const target = document.getElementById("view-" + view);
+  if (!target) return;
+  document
+    .querySelectorAll(".view")
+    .forEach((v) => v.classList.toggle("active", v === target));
+  document.getElementById("backDashboard").hidden = view === "today";
+  document.getElementById("studyTools").open = false;
+  if (view === "today") renderToday();
+  if (view === "schedule") renderPlanner();
+  if (view === "flashcards") buildQueue();
+  if (view === "bank") renderBank();
+  if (view === "resources") renderResources("All");
+  if (view === "progress") renderProgress();
+  const heading = target.querySelector("h1");
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    document.title =
+      (view === "today" ? "Today" : heading.textContent) +
+      " · Interview Helper";
+  }
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+function internal(which) {
+  const m = {
+    "internal-bank": "bank",
+    "internal-cards": "flashcards",
+    "internal-data": "flashcards",
+    "internal-errors": "flashcards",
+    "internal-speaking": "flashcards",
+    "internal-review": "progress",
+    "internal-optional": "flashcards",
+  };
+  if (m[which]) go(m[which]);
+}
+function adjustment(w, d) {
+  const a = adjustments[w] || [];
+  return d === 0
+    ? a[0] || ""
+    : d === 2
+      ? a[1] || ""
+      : d === 5
+        ? a[2] || ""
+        : "";
+}
+
+const codingSets = [
+  ["Two Sum", "Contains Duplicate", "Valid Anagram"],
+  ["Valid Palindrome", "Two Sum II - Input Array Is Sorted", "Move Zeroes"],
+  ["Binary Search", "Search Insert Position", "Search in Rotated Sorted Array"],
+  ["Maximum Depth of Binary Tree", "Invert Binary Tree", "Same Tree"],
+  [
+    "Kth Largest Element in an Array",
+    "Last Stone Weight",
+    "Top K Frequent Elements",
+  ],
+  ["Number of Islands", "Flood Fill", "Clone Graph"],
+  ["Merge Intervals", "Insert Interval", "Non-overlapping Intervals"],
+  ["Valid Parentheses", "Min Stack", "Daily Temperatures"],
+  ["Climbing Stairs", "House Robber", "Coin Change"],
+  ["Two Sum", "Number of Islands", "Merge Intervals"],
+  [
+    "Valid Anagram",
+    "Search in Rotated Sorted Array",
+    "Top K Frequent Elements",
+  ],
+  ["Valid Palindrome", "Maximum Depth of Binary Tree", "House Robber"],
+];
+
+function assignment(w, d, i) {
+  const t = weekdays[d].tasks[i],
+    kind = t[3],
+    idx = currentLesson(),
+    l = idx < 0 ? null : odinLessons[idx];
+  if (kind === "python" || kind === "jsden") return extraAssignment(kind);
+  if (kind === "odin")
+    return {
+      title: l ? "Odin: " + l.title : "Odin track complete",
+      steps: l
+        ? [
+            "Open the " +
+              ["Databases", "NodeJS", "React", "JavaScript"].find((n) =>
+                l.url.includes(n.toLowerCase()),
+              ) +
+              " course link and select the exact lesson “" +
+              l.title +
+              "”.",
+            "Complete its Assignment and Knowledge Check. For projects, work on the next unfinished requirement.",
+          ]
+        : ["Polish your strongest project or revisit a weak topic."],
+      done: "Complete the lesson assignment and knowledge checks before marking it complete.",
+      url: l ? l.url : null,
+      kind,
+      finished: !l,
+    };
+  if (kind === "srs")
+    return {
+      title: "Flashcards: answer aloud",
+      steps: [
+        "Answer due cards aloud, then reveal and rate your recall.",
+        "Review up to five new cards. Stop when the allotted time is up.",
+      ],
+      done: "Finish the queue or use the allotted time.",
+      kind,
+    };
+  if (kind === "notes")
+    return {
+      title: "Save your stopping point + one useful card",
+      steps: [
+        "Write the exact Odin section, exercise or bug to resume.",
+        "If you learned a concept you could not explain, add one short question and a verified answer to Flashcards. Include its lesson URL in your answer.",
+        "If nothing new needs a card, test an edge case and record the result.",
+      ],
+      done: "Save a resume note and, when useful, one personal flashcard.",
+      kind,
+    };
+  const n = Number(localStorage.getItem("interview-helper-code-next-v1") || 0),
+    flat = codingSets.flat(),
+    name = flat[n % flat.length];
+  return {
+    title: (d === 5 ? "Timed practice: " : "LeetCode: ") + name,
+    steps: [
+      "Open the search result with the exact title “" +
+        name +
+        "”. Use Python. Solve locally if you prefer not to sign in.",
+      d === 5
+        ? "Set a 25-minute timer, then spend five minutes recording the result."
+        : "Spend 30 minutes attempting the problem without solutions, then 15 minutes testing and explaining complexity.",
+      "If you are stuck, record a useful hint and resume this same problem next time. Advance only when you have reviewed the attempt and understand the approach.",
+    ],
+    done: "Save code, test cases, complexity and one recognition cue.",
+    url: "https://leetcode.com/problemset/?search=" + encodeURIComponent(name),
+    kind: "code",
+  };
+}
+function openAssignment(w, d, i) {
+  if (window.Study) return Study.open(w, d, i);
+  return openLegacyAssignment(w, d, i);
+}
+function openLegacyAssignment(w, d, i) {
+  const openedDate = localDate(),
+    a = assignment(w, d, i),
+    blockId = openedDate + "-" + a.kind,
+    isToday = d === position().day,
+    body = document.getElementById("lessonBody"),
+    add = (tag, text) => {
+      const e = document.createElement(tag);
+      e.textContent = text;
+      body.append(e);
+      return e;
+    };
+  document.getElementById("lessonTitle").textContent = a.title;
+  body.replaceChildren();
+  add(
+    "p",
+    weekdays[d].tasks[i][0] +
+      " minutes available today. A lesson or problem can take several sessions.",
+  );
+  const ol = add("ol", "");
+  a.steps.forEach((text) => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    li.style.margin = "8px 0";
+    ol.append(li);
+  });
+  add("p", "Complete when: " + a.done);
+  const link = (text, url) => {
+    const el = add("a", text);
+    el.href = url;
+    el.target = "_blank";
+    el.rel = "noopener";
+    el.style.display = "block";
+    el.style.margin = "10px 0";
+  };
+  if (a.url)
+    link(
+      a.kind === "python"
+        ? a.problem
+          ? "Open CS50P problem"
+          : "Open CS50P lesson"
+        : "Open course / problem",
+      a.url,
+    );
+  if (a.kind === "python") {
+    link("Open CS50 coding environment", "https://cs50.dev/");
+  }
+  if (a.questionLinks) a.questionLinks.forEach((q) => link(q.title, q.url));
+  const actions = add("div", "");
+  actions.className = "lesson-actions";
+  if (a.kind === "srs") {
+    const b = document.createElement("button");
+    b.textContent = "Review aloud";
+    actions.append(b);
+    b.className = "button";
+    b.onclick = () => {
+      document.getElementById("lessonDialog").close();
+      document.getElementById("deckFilter").value = "due";
+      go("flashcards");
+    };
+  }
+  if (!a.finished && isToday && !completed[blockId]) {
+    const done = add(
+      "button",
+      a.kind === "srs"
+        ? "Mark review session complete"
+        : a.kind === "code"
+          ? "Mark problem complete"
+          : a.kind === "jsden"
+            ? "Mark question batch complete"
+            : "Mark lesson complete",
+    );
+    done.className = "button";
+    actions.append(done);
+    done.onclick = () => {
+      if (localDate() !== openedDate || completed[blockId]) {
+        document.getElementById("lessonDialog").close();
+        renderToday();
+        return;
+      }
+      if (a.kind === "odin") {
+        const idx = currentLesson();
+        if (idx >= 0) {
+          odinState.done[idx] = true;
+          persistOdin();
+        }
+      } else if (a.kind === "python") {
+        cs50State.index = Math.min(pythonLessons.length, cs50State.index + 1);
+        saveCS50();
+      } else if (a.kind === "jsden") {
+        extraState.jsden = Math.min(
+          jsdenQuestions.length,
+          extraState.jsden + 3,
+        );
+        saveExtra();
+      } else if (a.kind === "code") {
+        localStorage.setItem(
+          "interview-helper-code-next-v1",
+          String(
+            Number(localStorage.getItem("interview-helper-code-next-v1") || 0) +
+              1,
+          ),
+        );
+      }
+      completed[blockId] = true;
+      completionTitles[blockId] = a.title;
+      localStorage.setItem(
+        "interview-helper-completion-titles-v1",
+        JSON.stringify(completionTitles),
+      );
+      localStorage.setItem(progressKey, JSON.stringify(completed));
+      document.getElementById("lessonDialog").close();
+      renderToday();
+      renderScheduleTasks();
+      renderAllProgress();
+      toast("Marked complete.");
+    };
+  }
+  if (!isToday)
+    add(
+      "p",
+      "Schedule preview. This block will appear on Today on its scheduled day.",
+    );
+  document.getElementById("lessonDialog").showModal();
+}
+
+function taskList(
+  target,
+  w,
+  d,
+  only = null,
+  append = false,
+  idOverride = null,
+) {
+  if (!append) target.replaceChildren();
+  weekdays[d].tasks.forEach((t, i) => {
+    if (only !== null && i !== only) return;
+    const row = document.createElement("div");
+    row.className = "task";
+    if (!t[0]) {
+      row.textContent = "Rest. Unfinished lessons wait.";
+      target.append(row);
+      return;
+    }
+    const a = assignment(w, d, i),
+      finishedToday = !!(idOverride && completed[idOverride]);
+    const time = document.createElement("span");
+    time.className = "task-time";
+    time.textContent = t[0] + " min";
+    const copy = document.createElement("div"),
+      title = document.createElement("div"),
+      note = document.createElement("div");
+    title.className = "task-name";
+    title.textContent = finishedToday
+      ? completionTitles[idOverride] ||
+        {
+          odin: "Odin: Full Stack JavaScript",
+          python: "CS50P",
+          jsden: "JS Den",
+          code: "LeetCode",
+          srs: "Flashcards",
+        }[a.kind]
+      : a.title;
+    note.className = "task-note";
+    note.textContent = finishedToday
+      ? "Completed today. The next item waits for this track’s next scheduled day."
+      : a.finished
+        ? "Selected track complete."
+        : a.steps[0];
+    copy.append(title, note);
+    const b = document.createElement(
+      finishedToday || a.finished ? "span" : "button",
+    );
+    b.className = "task-link";
+    b.textContent = finishedToday
+      ? "✓ Complete"
+      : a.finished
+        ? "Track complete"
+        : "View assignment";
+    if (!finishedToday && !a.finished)
+      b.onclick = () => openAssignment(w, d, i);
+    row.style.gridTemplateColumns = "52px minmax(0,1fr) auto";
+    row.append(time, copy, b);
+    target.append(row);
+  });
+}
+function dashboardLessons(now = new Date()) {
+  return dailyPlan(now)
+    .filter((t) => weekdays[t.d].tasks[t.i][3] !== "srs")
+    .map((t) => ({
+      ...t,
+      assignment: assignment(t.w, t.d, t.i),
+      complete: !!completed[t.id],
+    }));
+}
+function dashboardIcon(name, className = "icon") {
+  const ns = "http://www.w3.org/2000/svg",
+    svg = document.createElementNS(ns, "svg"),
+    use = document.createElementNS(ns, "use");
+  svg.setAttribute("class", className);
+  svg.setAttribute("aria-hidden", "true");
+  use.setAttribute("href", "assets/icons.svg#" + name);
+  svg.append(use);
+  return svg;
+}
+function renderDashboardReviews() {
+  const ready = scheduledCards(),
+    due = ready.filter((c) => stateFor(c).reviews > 0).length,
+    newCount = ready.length - due;
+  document.getElementById("todayDue").textContent = ready.length;
+  document.getElementById("reviewReadySummary").textContent = ready.length
+    ? due + " due" + (newCount ? " · " + newCount + " new cards ready" : "")
+    : "You’re caught up. Return when more cards are due.";
+  document.getElementById("reviewPanelText").textContent =
+    newCount && !due
+      ? "Build your recall with a few new cards."
+      : "Refresh concepts you have already learned.";
+  const button = document.getElementById("startReviews");
+  button.disabled = !ready.length;
+  button.replaceChildren(
+    document.createTextNode(ready.length ? "Start reviews " : "All caught up "),
+  );
+}
+function renderToday() {
+  const now = new Date(),
+    p = position(now),
+    plan = dailyPlan(now),
+    lessons = dashboardLessons(now),
+    target = document.getElementById("todayTasks");
+  const available = lessons.filter(
+      (t) => !t.complete && !t.assignment.finished,
+    ),
+    done = lessons.filter((t) => t.complete || t.assignment.finished).length;
+  const lessonMinutes = lessons.reduce((n, t) => n + t.minutes, 0),
+    reviewMinutes = plan
+      .filter((t) => weekdays[t.d].tasks[t.i][3] === "srs")
+      .reduce((n, t) => n + t.minutes, 0),
+    totalMinutes = lessonMinutes + reviewMinutes;
+  const date = document.getElementById("todayDate");
+  date.textContent = new Intl.DateTimeFormat(undefined, {
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+  }).format(now);
+  date.dateTime = localDate(now);
+  document.getElementById("dashboardSubtitle").textContent = lessons.length
+    ? "A little recall. " +
+      lessons.length +
+      " learning block" +
+      (lessons.length === 1 ? "" : "s") +
+      ". About " +
+      totalMinutes +
+      " minutes."
+    : "A day to rest. Your next lessons will be here when you return.";
+  document.getElementById("todayLessonCount").textContent = available.length;
+  document.getElementById("lessonPanelText").textContent = available.length
+    ? "Learn a concept, then put it into practice."
+    : lessons.length
+      ? "Today’s lessons are complete. Take a break."
+      : "No new lessons scheduled for today.";
+  const start = document.getElementById("startLessons");
+  start.disabled = !available.length;
+  start.replaceChildren(
+    document.createTextNode(
+      available.length
+        ? "Start lessons "
+        : lessons.length
+          ? "Lessons complete "
+          : "Rest day ",
+    ),
+  );
+  document.getElementById("todayTaskCount").textContent = lessons.length
+    ? done + " of " + lessons.length + " lessons complete"
+    : "No lessons scheduled";
+  document.getElementById("dailyTimeSummary").textContent = lessons.length
+    ? "Reviews: about " +
+      reviewMinutes +
+      " min · Lessons: about " +
+      lessonMinutes +
+      " min"
+    : "Reviews are optional on your rest day.";
+  document.getElementById("dailyPlanNote").textContent = lessons.length
+    ? "Today follows your existing " +
+      weekdays[p.day].name +
+      " routine. Work at your own pace; a lesson can take more than one session."
+    : "Sunday rest. Missed days do not add extra new lessons.";
+  target.replaceChildren();
+  const subjects = {
+    math: [
+      "Discrete mathematics",
+      "book-open-check",
+      "Watch, read and practice your current section.",
+    ],
+    rust: [
+      "Rust",
+      "code-xml",
+      "Learn the concept, run your code and explain it.",
+    ],
+    python: [
+      "Python",
+      "braces",
+      "Work through the examples, then test your understanding.",
+    ],
+    odin: [
+      "Full-stack web",
+      "panels-top-left",
+      "Build the assignment and check how each part works.",
+    ],
+    code: [
+      "Algorithms",
+      "code-xml",
+      "Solve the problem, test it, and explain the complexity.",
+    ],
+    jsden: [
+      "JavaScript",
+      "braces",
+      "Explain the ideas aloud, then check your reasoning.",
+    ],
+    notes: [
+      "Study notes",
+      "book-open-check",
+      "Save the exact point where you want to resume.",
+    ],
+  };
+  lessons.forEach((t, index) => {
+    const a = t.assignment,
+      finished = t.complete || a.finished,
+      [subject, icon, note] = subjects[a.kind] || [
+        "Practice",
+        "code-xml",
+        a.steps[0],
+      ];
+    const row = document.createElement("article");
+    row.className =
+      "daily-task" +
+      (finished ? " complete" : "") +
+      (available[0] === t ? " next" : "");
+    const marker = document.createElement("span");
+    marker.className = "task-marker";
+    marker.setAttribute("aria-hidden", "true");
+    const number = document.createElement("span");
+    number.className = "daily-index";
+    number.textContent = String(index + 1).padStart(2, "0");
+    const copy = document.createElement("div"),
+      label = document.createElement("h3"),
+      title = document.createElement("p"),
+      description = document.createElement("p");
+    label.className = "daily-subject";
+    label.textContent = subject;
+    title.className = "daily-title";
+    title.textContent = (
+      t.complete ? completionTitles[t.id] || subject : a.title
+    ).replace(/^(Odin: |CS50P: |LeetCode: |JS Den: )/, "");
+    description.className = "daily-note";
+    description.textContent = t.complete
+      ? "Completed today. Your next item waits for the next study day."
+      : a.finished
+        ? "You’ve completed this selected track."
+        : note;
+    copy.append(label, title, description);
+    const time = document.createElement("span");
+    time.className = "daily-time";
+    time.append(
+      dashboardIcon("clock"),
+      document.createTextNode(t.minutes + " min"),
+    );
+    const action = document.createElement(finished ? "span" : "button");
+    action.className = finished ? "daily-status" : "daily-open";
+    if (finished)
+      action.textContent = t.complete ? "✓ Complete" : "✓ Track complete";
+    else {
+      action.type = "button";
+      action.setAttribute("aria-label", "Open " + a.title);
+      action.append(
+        document.createTextNode(available[0] === t ? "Start" : "Open"),
+      );
+      action.onclick = () =>
+        t.open ? t.open() : openAssignment(t.w, t.d, t.i);
+    }
+    row.append(
+      marker,
+      number,
+      dashboardIcon(icon, "icon daily-icon"),
+      copy,
+      time,
+      action,
+    );
+    target.append(row);
+  });
+  if (!lessons.length) {
+    const empty = document.createElement("div");
+    empty.className = "daily-empty";
+    const title = document.createElement("h3"),
+      text = document.createElement("p");
+    title.textContent = "Nothing new to finish today.";
+    text.textContent =
+      "Your unfinished lessons stay saved for the next scheduled study day.";
+    empty.append(title, text);
+    target.append(empty);
+  }
+  renderDashboardReviews();
+}
+let selectedTrack = "odin";
+function renderWeeks() {
+  const grid = document.getElementById("weekGrid");
+  grid.style.gridTemplateColumns = "1fr";
+  grid.replaceChildren();
+  [
+    ["odin", "Odin · Full Stack JavaScript"],
+    ["python", "CS50P Python"],
+    ["jsden", "JS Den"],
+    ["code", "LeetCode"],
+    ["srs", "Flashcards"],
+  ].forEach(([id, label]) => {
+    const b = document.createElement("button");
+    b.className = "week-btn" + (selectedTrack === id ? " active" : "");
+    b.textContent = label;
+    b.onclick = () => {
+      selectedTrack = id;
+      renderPlanner();
+    };
+    grid.append(b);
+  });
+}
+function renderDays() {
+  const el = document.getElementById("dayTabs");
+  el.replaceChildren();
+  weekdays.forEach((d, i) => {
+    const b = document.createElement("button");
+    b.className = "day-btn" + (selectedDay === i ? " active" : "");
+    b.textContent = d.name;
+    b.onclick = () => {
+      selectedDay = i;
+      renderPlanner();
+    };
+    el.append(b);
+  });
+}
+function renderScheduleTasks() {
+  document.getElementById("dayTitle").textContent =
+    weekdays[selectedDay].name + " routine";
+  document.getElementById("dayFocus").textContent =
+    "Preview your routine. Open an assignment to mark it complete.";
+  document.getElementById("dayTime").textContent =
+    weekdays[selectedDay].minutes + " min";
+  taskList(document.getElementById("taskList"), 1, selectedDay);
+}
+function renderPlanner() {
+  renderWeeks();
+  renderDays();
+  const el = document.getElementById("weekOutcome");
+  el.replaceChildren();
+  const titles = {
+    odin: "Odin · Full Stack JavaScript",
+    python: "CS50P Python",
+    jsden: "JS Den",
+    code: "LeetCode",
+    srs: "Flashcards",
+  };
+  document.getElementById("weekTitle").textContent = titles[selectedTrack];
+  document.getElementById("weekTag").textContent = "Learning track";
+  const item = (title, url, done) => {
+    const p = document.createElement("p"),
+      a = document.createElement(url ? "a" : "span");
+    a.textContent = (done ? "✓ " : "") + title;
+    if (url) {
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
+    p.append(a);
+    el.append(p);
+  };
+  if (selectedTrack === "odin") {
+    odinStages.forEach((st, stage) => {
+      const details = document.createElement("details"),
+        summary = document.createElement("summary"),
+        lessons = odinLessons
+          .map((l, i) => ({ l, i }))
+          .filter((x) => x.l.stage === stage);
+      summary.textContent =
+        st[0] +
+        " · " +
+        lessons.filter((x) => odinState.done[x.i]).length +
+        "/" +
+        lessons.length;
+      details.open = stage === position().week - 1;
+      details.append(summary);
+      lessons.forEach(({ l, i }) => {
+        const row = document.createElement("p"),
+          box = document.createElement("input"),
+          a = document.createElement("a");
+        box.type = "checkbox";
+        box.checked = !!odinState.done[i];
+        box.setAttribute("aria-label", "Complete " + l.title);
+        box.onchange = () => {
+          odinState.done[i] = box.checked;
+          persistOdin();
+        };
+        a.href = l.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = l.title;
+        row.append(box, " ", a);
+        details.append(row);
+      });
+      el.append(details);
+    });
+  }
+  if (selectedTrack === "python")
+    pythonLessons.forEach((l, i) => item(l[0], l[1], i < cs50State.index));
+  if (selectedTrack === "jsden")
+    jsdenQuestions.forEach((q, i) =>
+      item(q.title, q.url, i < extraState.jsden),
+    );
+  if (selectedTrack === "code")
+    codingSets
+      .flat()
+      .forEach((name, i) =>
+        item(
+          name,
+          "https://leetcode.com/problemset/?search=" + encodeURIComponent(name),
+          i <
+            Number(localStorage.getItem("interview-helper-code-next-v1") || 0),
+        ),
+      );
+  if (selectedTrack === "srs")
+    item(
+      "Answer due cards aloud, reveal, then rate your recall. Up to five new cards per day.",
+      null,
+      false,
+    );
+  renderScheduleTasks();
+}
+function courseProgress() {
+  const odin = odinLessons.filter((l, i) => odinState.done[i]).length,
+    python = Math.min(pythonLessons.length, Math.max(0, cs50State.index)),
+    jsden = Math.min(jsdenQuestions.length, Math.max(0, extraState.jsden)),
+    total = odinLessons.length + pythonLessons.length + jsdenQuestions.length,
+    n = odin + python + jsden;
+  return { odin, python, jsden, total, n, pct: Math.round((n / total) * 100) };
+}
+function renderAllProgress() {
+  const p = courseProgress();
+  document.getElementById("progressPct").textContent = p.pct + "%";
+  document.getElementById("progressCourseCount").textContent =
+    p.n + " / " + p.total + " course items completed";
+  document.getElementById("progressTasks").textContent = doneCount();
+  document.getElementById("progressReviews").textContent = reviewCount();
+  renderTrackProgress();
+  renderDashboardReviews();
+}
+function renderTrackProgress() {
+  const p = courseProgress(),
+    el = document.getElementById("weekProgress");
+  el.replaceChildren();
+  const row = (name, n, total, unit) => {
+    const div = document.createElement("div");
+    div.className = "learning-track";
+    const title = document.createElement("strong");
+    title.textContent = name;
+    const text = document.createElement("p");
+    text.textContent = n + (total !== null ? " / " + total : "") + " " + unit;
+    div.append(title, text);
+    if (total !== null) {
+      const bar = document.createElement("progress");
+      bar.max = total || 1;
+      bar.value = n;
+      bar.setAttribute("aria-label", name + " completion");
+      div.append(bar);
+    }
+    el.append(div);
+  };
+  row("Odin · Full Stack JavaScript", p.odin, odinLessons.length, "lessons");
+  row("CS50P Python", p.python, pythonLessons.length, "lessons and problems");
+  row("JS Den", p.jsden, jsdenQuestions.length, "questions");
+  row(
+    "LeetCode",
+    Number(localStorage.getItem("interview-helper-code-next-v1") || 0),
+    null,
+    "practice problems completed",
+  );
+  row(
+    "Flashcards",
+    allCards().filter((c) => stateFor(c).reviews > 0).length,
+    allCards().length,
+    "cards reviewed at least once",
+  );
+  row("Spaced repetition", reviewCount(), null, "reviews · ongoing practice");
+}
+function renderProgress() {
+  renderAllProgress();
+  renderErrors();
+}
+function intervalLabel(n) {
+  return n < 1 ? "10 minutes" : n + " day" + (n === 1 ? "" : "s");
+}
+function intervals(c) {
+  const s = stateFor(c),
+    b = Math.max(1, s.interval || 1);
+  return {
+    again: 0,
+    hard: Math.max(1, Math.round(b * 1.2)),
+    good: s.reps === 0 ? 2 : Math.max(2, Math.round(b * s.ease)),
+    easy: s.reps === 0 ? 4 : Math.max(4, Math.round(b * s.ease * 1.45)),
+  };
+}
+function filteredDeck(f) {
+  const a = allCards();
+  if (f === "due") return scheduledCards();
+  if (f === "week") return reviewPool();
+  if (f === "all") return a;
+  return a.filter(function (c) {
+    return c.category === f;
+  });
+}
+function buildQueue(id) {
+  queue = id
+    ? allCards().filter(function (c) {
+        return c.id === id;
+      })
+    : filteredDeck(document.getElementById("deckFilter").value).slice();
+  current = null;
+  showCard();
+  updateStats();
+}
+function restoreQuestionArea() {
+  const area = document.getElementById("questionArea");
+  if (document.getElementById("cardQuestion")) return;
+  area.innerHTML =
+    '<div class="meta" id="cardMeta"></div><h2 class="question" id="cardQuestion"></h2><button class="button" id="reveal">Reveal answer</button><div class="answer" id="answer" hidden><div class="answer-block direct"><h3>Direct answer</h3><p id="quickAnswer"></p></div><div class="answer-block"><h3>Interview explanation</h3><p id="deepAnswer"></p></div><div class="answer-block"><h3>Concrete example</h3><p id="exampleAnswer"></p></div><div class="answer-block trap"><h3>Common trap or qualification</h3><p id="trapAnswer"></p></div><div class="sources"><a class="source-link" id="questionSource" target="_blank" rel="noopener"></a><a class="source-link" id="technicalSource" target="_blank" rel="noopener"></a></div></div>';
+  document.getElementById("reveal").onclick = revealCard;
+}
+function showCard() {
+  const area = document.getElementById("questionArea");
+  document.getElementById("rating").classList.remove("visible");
+  if (!queue.length) {
+    current = null;
+    area.innerHTML =
+      '<div class="empty"><strong>No cards in this view.</strong><br>Choose another deck or return when reviews are due.</div>';
+    return;
+  }
+  restoreQuestionArea();
+  current = queue.shift();
+  document.getElementById("answer").hidden = true;
+  const meta = document.getElementById("cardMeta");
+  meta.replaceChildren();
+  for (const item of [
+    current.category,
+    current.level,
+    "Week " + current.week,
+    current.bank ? "Source-backed" : "Personal card",
+  ]) {
+    const el = document.createElement("span");
+    el.className = "pill";
+    el.textContent = item;
+    meta.append(el);
+  }
+  document.getElementById("cardQuestion").textContent = current.q;
+  document.getElementById("quickAnswer").textContent =
+    current.direct || current.answer;
+  document.getElementById("deepAnswer").textContent =
+    current.deep || "Personal card.";
+  document.getElementById("exampleAnswer").textContent =
+    current.example || "Add an example from your own work.";
+  document.getElementById("trapAnswer").textContent =
+    current.trap || "Verify this personal card against documentation.";
+  const qs = document.getElementById("questionSource"),
+    ts = document.getElementById("technicalSource");
+  qs.style.display =
+    current.bank && links[current.bank] ? "inline-block" : "none";
+  ts.style.display =
+    current.ref && links[current.ref] ? "inline-block" : "none";
+  if (current.bank) {
+    qs.href = links[current.bank];
+    qs.textContent = (bankNames[current.bank] || "Question bank") + "";
+  }
+  if (current.ref) {
+    ts.href = links[current.ref];
+    ts.textContent = (refNames[current.ref] || "Technical reference") + "";
+  }
+  const v = intervals(current);
+  ["again", "hard", "good", "easy"].forEach(function (k) {
+    document.getElementById(k + "Label").textContent = intervalLabel(v[k]);
+  });
+}
+function revealCard() {
+  if (!current) return;
+  document.getElementById("answer").hidden = false;
+  document.getElementById("rating").classList.add("visible");
+}
+function rate(r) {
+  if (!current) return;
+  const st = stateFor(current),
+    v = intervals(current);
+  if (r === "again") {
+    st.interval = 0;
+    st.due = Date.now() + 600000;
+    st.lapses = (st.lapses || 0) + 1;
+    st.ease = Math.max(1.7, (st.ease || 2.5) - 0.2);
+  } else {
+    st.interval = v[r];
+    st.due = Date.now() + st.interval * 86400000;
+    st.reps = (st.reps || 0) + 1;
+    if (r === "hard") st.ease = Math.max(1.7, (st.ease || 2.5) - 0.05);
+    if (r === "easy") st.ease = (st.ease || 2.5) + 0.1;
+  }
+  st.reviews = (st.reviews || 0) + 1;
+  srs[current.id] = st;
+  localStorage.setItem(srsKey, JSON.stringify(srs));
+  showCard();
+  updateStats();
+  renderAllProgress();
+}
+function updateStats() {
+  document.getElementById("dueCount").textContent = dueCount();
+  document.getElementById("reviewedCount").textContent = reviewCount();
+  document.getElementById("totalCards").textContent = allCards().length;
+  renderDashboardReviews();
+}
+function renderBank() {
+  const q = document.getElementById("bankSearch").value.toLowerCase().trim(),
+    cat = document.getElementById("bankCategory").value,
+    lvl = document.getElementById("bankLevel").value,
+    list = cards.filter(function (c) {
+      const h = (
+        c.q +
+        " " +
+        c.category +
+        " " +
+        bankNames[c.bank]
+      ).toLowerCase();
+      return (
+        (!q || h.indexOf(q) >= 0) &&
+        (cat === "All" || c.category === cat) &&
+        (lvl === "All" || c.level === lvl)
+      );
+    });
+  document.getElementById("bankCount").textContent = list.length;
+  const grid = document.getElementById("bankGrid");
+  grid.innerHTML = "";
+  list.forEach(function (c) {
+    const el = document.createElement("article");
+    el.className = "card bank-card";
+    el.innerHTML =
+      '<div class="meta"><span class="pill">' +
+      c.category +
+      '</span><span class="pill">' +
+      c.level +
+      '</span><span class="pill">Week ' +
+      c.week +
+      "</span></div><h3>" +
+      c.q +
+      "</h3><p>" +
+      c.direct +
+      '</p><div class="bank-foot"><span class="bank-source">' +
+      bankNames[c.bank] +
+      '</span><button class="button small">Study</button></div>';
+    el.querySelector("button").onclick = function () {
+      go("flashcards");
+      setTimeout(function () {
+        buildQueue(c.id);
+      }, 0);
+    };
+    grid.appendChild(el);
+  });
+  if (!list.length)
+    grid.innerHTML =
+      '<div class="card empty">No questions match those filters.</div>';
+}
+function renderErrors() {
+  for (const id of ["errorList", "progressErrors"]) {
+    const list = document.getElementById(id);
+    list.replaceChildren();
+    if (!errors.length) list.textContent = "No mistakes logged yet.";
+    for (const error of errors.slice(-12).reverse()) {
+      const item = document.createElement("div"),
+        heading = document.createElement("strong"),
+        lesson = document.createElement("p");
+      item.className = "error-item";
+      heading.textContent = error.question;
+      lesson.textContent = error.lesson;
+      item.append(heading, lesson);
+      list.append(item);
+    }
+  }
+}
+function renderResources(filter) {
+  const fs = [
+      "All",
+      "Question bank",
+      "Technical reference",
+      "Course",
+      "Software",
+      "Algorithms",
+      "Data",
+      "QA",
+      "System",
+      "Behavioral",
+    ],
+    controls = document.getElementById("resourceFilters");
+  controls.innerHTML = "";
+  fs.forEach(function (f) {
+    const b = document.createElement("button");
+    b.className = "filter-btn" + (f === filter ? " active" : "");
+    b.textContent = f;
+    b.onclick = function () {
+      renderResources(f);
+    };
+    controls.appendChild(b);
+  });
+  const grid = document.getElementById("resourceGrid");
+  grid.innerHTML = "";
+  resources
+    .filter(function (r) {
+      return filter === "All" || r[1] === filter || r[2] === filter;
+    })
+    .forEach(function (r) {
+      const el = document.createElement("article");
+      el.className = "card resource";
+      el.innerHTML =
+        '<div class="meta"><span class="pill">' +
+        r[1] +
+        '</span><span class="pill">' +
+        r[2] +
+        "</span></div><h3>" +
+        r[0] +
+        "</h3><p>" +
+        r[3] +
+        '</p><a href="' +
+        links[r[4]] +
+        '" target="_blank" rel="noopener">Open resource</a>';
+      grid.appendChild(el);
+    });
+}
+document.querySelectorAll("[data-view]").forEach(function (b) {
+  b.onclick = function () {
+    go(b.dataset.view);
+  };
+});
+document.querySelectorAll("[data-go]").forEach(function (b) {
+  b.onclick = function () {
+    go(b.dataset.go);
+  };
+});
+document.getElementById("jumpCurrent").onclick = function () {
+  go("today");
+};
+document.getElementById("deckFilter").onchange = function () {
+  buildQueue();
+};
+document.getElementById("reveal").onclick = revealCard;
+document.querySelectorAll("[data-rate]").forEach(function (b) {
+  b.onclick = function () {
+    rate(b.dataset.rate);
+  };
+});
+document.querySelectorAll("[data-pane]").forEach(function (b) {
+  b.onclick = function () {
+    document.querySelectorAll(".tool-tab").forEach(function (x) {
+      x.classList.toggle("active", x === b);
+    });
+    document.querySelectorAll(".tool-pane").forEach(function (x) {
+      x.classList.toggle("active", x.id === b.dataset.pane);
+    });
+  };
+});
+document.getElementById("addCard").onclick = function () {
+  const q = document.getElementById("customQuestion").value.trim(),
+    a = document.getElementById("customAnswer").value.trim();
+  if (!q || !a) {
+    toast("Add both a question and answer.");
+    return;
+  }
+  custom.push({
+    id: "custom-" + Date.now(),
+    week: Number(document.getElementById("customWeek").value),
+    category: document.getElementById("customCategory").value,
+    level: "Personal",
+    q: q,
+    direct: a,
+    deep: "Personal card created from your notes.",
+    example: "Add an example from a project or practice problem.",
+    trap: "Confirm this answer against documentation.",
+    bank: null,
+    ref: null,
+  });
+  localStorage.setItem(customKey, JSON.stringify(custom));
+  document.getElementById("customQuestion").value = "";
+  document.getElementById("customAnswer").value = "";
+  buildQueue();
+  toast("Card added.");
+};
+document.getElementById("addError").onclick = function () {
+  const q = document.getElementById("errorQuestion").value.trim(),
+    a = document.getElementById("errorLesson").value.trim();
+  if (!q || !a) {
+    toast("Add the missed question and correction.");
+    return;
+  }
+  errors.push({ question: q, lesson: a, created: Date.now() });
+  custom.push({
+    id: "error-" + Date.now(),
+    week: position().week,
+    category: "Personal",
+    level: "Personal",
+    q: q,
+    direct: a,
+    deep: "This card came from your error log.",
+    example: "Recreate the situation that caused the miss.",
+    trap: "Verify the correction against the original problem or documentation.",
+    bank: null,
+    ref: null,
+  });
+  localStorage.setItem(errorsKey, JSON.stringify(errors));
+  localStorage.setItem(customKey, JSON.stringify(custom));
+  document.getElementById("errorQuestion").value = "";
+  document.getElementById("errorLesson").value = "";
+  renderErrors();
+  buildQueue();
+  toast("Error saved and card created.");
+};
+document.getElementById("bankSearch").oninput = renderBank;
+document.getElementById("bankCategory").onchange = renderBank;
+document.getElementById("bankLevel").onchange = renderBank;
+const weekSelect = document.getElementById("customWeek");
+for (let w = 1; w <= 12; w++) {
+  const o = document.createElement("option");
+  o.value = w;
+  o.textContent = "Week " + w;
+  weekSelect.appendChild(o);
+}
+const dateText = new Intl.DateTimeFormat(undefined, {
+  weekday: "long",
+  month: "short",
+  day: "numeric",
+}).format(new Date());
+document.getElementById("todayDate").textContent = dateText;
+
+document.getElementById("closeLesson").onclick = () =>
+  document.getElementById("lessonDialog").close();
+let displayedDate = localDate();
+function refreshDate() {
+  if (localDate() !== displayedDate) {
+    displayedDate = localDate();
+    document.getElementById("lessonDialog").close();
+    renderToday();
+    renderAllProgress();
+  } else renderDashboardReviews();
+}
+setInterval(refreshDate, 30000);
+window.addEventListener("focus", refreshDate);
+
+document.getElementById("startLessons").onclick = () => {
+  refreshDate();
+  const next = dashboardLessons().find(
+    (t) => !t.complete && !t.assignment.finished,
+  );
+  if (next) {
+    if (next.open) next.open();
+    else openAssignment(next.w, next.d, next.i);
+  } else renderToday();
+};
+document.getElementById("startReviews").onclick = () => {
+  document.getElementById("deckFilter").value = "due";
+  go("flashcards");
+};
+document.getElementById("lessonDialog").addEventListener("close", () => {
+  const first = document.querySelector("#view-today.active .daily-open");
+  if (first) first.focus({ preventScroll: true });
+});
+
+renderPlanner();
+renderToday();
+renderAllProgress();
+renderErrors();
+renderBank();
+renderResources("All");
+buildQueue();
