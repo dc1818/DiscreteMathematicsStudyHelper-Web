@@ -2,10 +2,11 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import { get, set, del, createStore } from "idb-keyval";
 import {
   BookOpen,
+  BriefcaseBusiness,
+  Cloud,
   Bookmark,
   Check,
   ChevronRight,
-  ArrowRight,
   Play,
   Search,
   MonitorPlay,
@@ -16,8 +17,21 @@ import {
   Layers,
   LockKeyhole,
 } from "lucide-react";
-import { units, videos, initial, type Progress, type Video } from "./course";
+import {
+  units,
+  videos,
+  initial,
+  sectionLabel,
+  sectionVideos,
+  connection,
+  type Progress,
+  type Video,
+} from "./course";
 import type { Book } from "./pdf";
+import { UnitReadings, VideoLinks, PageSettings } from "./Reading";
+import { within, fullPage, type Range } from "./ranges";
+import { CloudProgress } from "./Cloud";
+import { applyMath, finishMath } from "./sync";
 const Reader = lazy(() => import("./Reader"));
 const db = createStore("discrete-math-v1", "study");
 const mapped = new Set(videos.flatMap((v) => [v.section, ...v.related]));
@@ -119,14 +133,31 @@ export function DiscreteMath({
   const [books, library] = useState<(Book | undefined)[]>([]),
     [status, report] = useState(""),
     [owns, confirmOwn] = useState(false);
-  const [tab, show] = useState(0),
+  const [entry] = useState(() => window.location.hash);
+  const [openedOn] = useState(() => new Date().toDateString());
+  const [cloud, showCloud] = useState(entry === "#cloud");
+  const [tab, show] = useState(
+      entry === "#library"
+        ? 2
+        : entry === "#daily" || entry === "#study"
+          ? 1
+          : 0,
+    ),
     [step, stage] = useState(0),
     [query, search] = useState(""),
     [filter, select] = useState("All units");
   const [section, choose] = useState(""),
     [answer, reveal] = useState(""),
-    [keyView, keyMode] = useState(false);
+    [sourcePage, preview] = useState<{ page: number; key: boolean }>();
+  const [upgrading, upgradingBook] = useState(false);
+
   useEffect(() => {
+    if (entry)
+      history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search,
+      );
     Promise.all([
       get<Session>("progress", db),
       get<Book>("book", db),
@@ -143,6 +174,25 @@ export function DiscreteMath({
         }
         library([b, k]);
         loaded(true);
+        if (b && !b.ranges) {
+          upgradingBook(true);
+          report("Finding reading boundaries…");
+          void import("./pdf")
+            .then(async ({ scan }) => {
+              const indexed = await scan(b.file, false, report);
+              await set("book", indexed, db);
+              library((prev) => [indexed, prev[1]]);
+            })
+            .catch(() =>
+              warn(
+                "Could not update the textbook index. Set the pages for this reading manually or reimport the PDF.",
+              ),
+            )
+            .finally(() => {
+              report("");
+              upgradingBook(false);
+            });
+        }
       })
       .catch(() =>
         warn(
@@ -161,6 +211,31 @@ export function DiscreteMath({
   }, [p, ready, section, step]);
   const [book, key] = books;
   const video = videos.find((v) => v.id === p.current) ?? videos[0];
+  useEffect(() => {
+    if (!ready) return;
+    const numbers = Object.keys(book?.index.sections ?? {}).filter((id) =>
+      /^\d+\.\d+$/.test(id),
+    );
+    const completed = numbers.filter((id) => p.read.includes(id)).length;
+    try {
+      localStorage.setItem(
+        "study-helper-course",
+        JSON.stringify({
+          imported: !!book,
+          watched: p.watched.length,
+          sectionCount: numbers.length,
+          completed,
+          finished:
+            p.watched.length === videos.length && completed === numbers.length,
+          title: section ? sectionLabel(section) : video.title,
+        }),
+      );
+    } catch {
+      warn(
+        "Couldn't update the interview dashboard. Check your browser storage.",
+      );
+    }
+  }, [book, ready, p.watched, p.read, video, section]);
   const unit = units.find((u) => u.includes(video))!;
   const index = units.indexOf(unit);
   const sec = section || video.section;
@@ -171,15 +246,10 @@ export function DiscreteMath({
     (s) => !mapped.has(s),
   );
   const optional = !!book?.index.review[sec];
-  const pageId = keyView ? "key" : sec;
-  const source = keyView ? key : book;
-  const page = Math.min(
-    source?.count || 1,
-    p.pages[pageId] ||
-      source?.index.sections[sec] ||
-      source?.index.review[sec] ||
-      1,
-  );
+  const range = book?.corrections?.[sec] ?? book?.ranges?.[sec];
+  const source = sourcePage?.key ? key : book;
+  const currentPage = range ? within(range, p.pages[sec]) : undefined;
+
   const patch = (data: Partial<Progress>) =>
     change((prev) => ({ ...prev, ...data }));
   const toggle = (
@@ -191,23 +261,42 @@ export function DiscreteMath({
       [field]: list.includes(id) ? list.filter((x) => x !== id) : [...list, id],
     });
   };
-  function open(v: Video) {
+  function open(v: Video, back = "") {
     patch({ current: v.id });
     show(1);
-    choose("");
+    choose(back);
     stage(0);
     reveal("");
-    keyMode(false);
+    preview(undefined);
     window.scrollTo(0, 0);
   }
-  function read(id: string, n?: number, isKey = false) {
+  function read(id: string) {
+    if (!connection(video, id)) {
+      const links = sectionVideos(id);
+      const match =
+        links.find((v) => v.section === id) ??
+        links.find((v) => connection(v, id) === "Direct") ??
+        links[0];
+      if (match) patch({ current: match.id });
+    }
     show(1);
     choose(id);
     stage(1);
-    keyMode(isKey);
+    preview(undefined);
     reveal("");
-    if (n) patch({ pages: { ...p.pages, [isKey ? "key" : id]: n } });
     window.scrollTo(0, 0);
+  }
+  async function saveRange(value?: Range) {
+    if (!book) return;
+    const corrections = { ...book.corrections };
+    if (value) corrections[sec] = value;
+    else delete corrections[sec];
+    const next = { ...book, corrections };
+    await set("book", next, db);
+    library((prev) => [next, prev[1]]);
+    const pages = { ...p.pages };
+    delete pages[sec];
+    patch({ pages });
   }
   async function update(i: number, file?: File) {
     const name = i ? "key" : "book";
@@ -229,7 +318,7 @@ export function DiscreteMath({
         choose("");
         stage(0);
       }
-      keyMode(false);
+      preview(undefined);
       reveal("");
     } catch (e) {
       warn(e instanceof Error ? e.message : "Could not save this file.");
@@ -263,7 +352,7 @@ export function DiscreteMath({
         browser.
       </p>
       <button className="primary" onClick={() => show(2)}>
-        Open library <ArrowRight />
+        Open library
       </button>
     </div>
   );
@@ -271,10 +360,24 @@ export function DiscreteMath({
     <div className="dm" inert={!ready && !error}>
       <header>
         <div className="wrap flex items-center justify-between flex-wrap gap-3">
-          <strong className="flex items-center gap-2 text-lg">
-            <Network size={25} /> Study Helper
-          </strong>
-          <nav>
+          <div className="brandLine">
+            <strong className="flex items-center gap-2 text-lg">
+              <Network size={25} /> Study Helper
+            </strong>
+            <a href="./interview/index.html">
+              <BriefcaseBusiness />
+              Interview prep
+            </a>
+            <button
+              aria-label="Cloud progress"
+              onClick={() => showCloud(true)}
+              disabled={!!status}
+            >
+              <Cloud />
+              <span>Cloud</span>
+            </button>
+          </div>
+          <nav aria-label="Discrete mathematics">
             {tabs.map((t, i) => (
               <button key={t} aria-pressed={tab === i} onClick={() => show(i)}>
                 {[<Layers />, <MonitorPlay />, <Library />][i]}
@@ -284,8 +387,25 @@ export function DiscreteMath({
           </nav>
         </div>
       </header>
+      {ready && cloud && (
+        <CloudProgress
+          p={p}
+          close={() => showCloud(false)}
+          save={async (snapshot) => {
+            const next = applyMath(p, snapshot);
+            await set("progress", { ...next, location: { section, step } }, db);
+            change(next);
+          }}
+        />
+      )}
       <main className="wrap">
         {error && <p role="alert">{error}</p>}
+        {status && (
+          <p className="status" role="status">
+            {upgrading ? "Updating saved reading ranges · " : ""}
+            {status}
+          </p>
+        )}
         {!ready && !error && <p role="status">Opening local study data…</p>}
         {tab === 0 && (
           <>
@@ -413,45 +533,94 @@ export function DiscreteMath({
         )}
         {tab === 1 && (
           <>
-            <button onClick={() => show(0)}>← Course outline</button>
+            <div className="studyActions">
+              <button onClick={() => show(0)}>Course outline</button>
+              <a href="./interview/index.html#cards">Create a flashcard</a>
+              {entry === "#daily" && new Date().getDay() !== 0 && (
+                <button
+                  className="primary"
+                  onClick={() => {
+                    if (
+                      new Date().getDay() === 0 ||
+                      new Date().toDateString() !== openedOn
+                    ) {
+                      window.location.assign("./interview/index.html");
+                      return;
+                    }
+                    try {
+                      finishMath(section ? sectionLabel(section) : video.title);
+                      window.location.assign("./interview/index.html");
+                    } catch {
+                      warn(
+                        "Could not save today’s study block. Check browser storage.",
+                      );
+                    }
+                  }}
+                >
+                  Finish today’s math block
+                </button>
+              )}
+            </div>
             <h2 className="my-4">
-              {section && section !== video.section
-                ? "Textbook · " + section
+              {step !== 0
+                ? sectionLabel(sec)
                 : "Unit " + (index + 1) + " · " + video.topic}
             </h2>
-            <div className="study">
+            <div className={step === 0 ? "study" : "study reading"}>
               <aside>
-                <small>Lectures</small>
-                {unit.map((v) => (
-                  <button
-                    key={v.id}
-                    aria-pressed={video === v && step === 0}
-                    onClick={() => open(v)}
-                  >
-                    {p.watched.includes(v.id) ? <Check /> : <Play />}
-                    <span>
-                      {v.title}
-                      <span className="sub">{v.duration}</span>
-                    </span>
-                  </button>
-                ))}
-                {refs.length > 0 && (
+                {step === 0 ? (
                   <>
-                    <small>Rosen · 8th edition</small>
-                    {refs.map((s) => (
-                      <button key={s} onClick={() => read(s)}>
-                        <BookOpen />
-                        {s === video.section ? "Section " : "Related "}
-                        {s}
-                        {p.read.includes(s) && <Check />}
+                    <small>Unit lectures</small>
+                    {unit.map((v) => (
+                      <button
+                        key={v.id}
+                        className="lecture"
+                        aria-pressed={video === v}
+                        onClick={() =>
+                          open(v, connection(v, section) ? section : "")
+                        }
+                      >
+                        {p.watched.includes(v.id) ? <Check /> : <Play />}
+                        <span>
+                          <span className="meta">
+                            Video {v.number} · {v.duration}
+                          </span>
+                          {v.title}
+                        </span>
                       </button>
                     ))}
                   </>
+                ) : (
+                  !optional && (
+                    <VideoLinks
+                      key={sec}
+                      id={sec}
+                      video={video}
+                      watched={p.watched}
+                      watch={(v) => open(v, sec)}
+                    />
+                  )
                 )}
-                {units[index + 1] && (
-                  <button onClick={() => open(units[index + 1][0])}>
-                    Next unit <ArrowRight />
+                {(step === 0 || refs.includes(sec)) && (
+                  <UnitReadings
+                    refs={refs}
+                    unit={unit}
+                    current={step === 0 ? "" : sec}
+                    read={read}
+                    completed={p.read}
+                    book={book}
+                  />
+                )}
+                {step === 0 && units[index + 1] && (
+                  <button
+                    className="mt-3"
+                    onClick={() => open(units[index + 1][0])}
+                  >
+                    Next unit
                   </button>
+                )}
+                {step !== 0 && !refs.includes(sec) && (
+                  <button onClick={() => show(2)}>Back to library</button>
                 )}
               </aside>
               <article>
@@ -459,11 +628,13 @@ export function DiscreteMath({
                   {steps.slice(0, optional ? 2 : sec ? 3 : 1).map((s, i) => (
                     <button
                       key={s}
+                      hidden={i === 0 && step !== 0 && !connection(video, sec)}
                       aria-pressed={step === i}
                       onClick={() => {
-                        if (i === 0) choose("");
+                        if (i === 0 && !connection(video, sec)) choose("");
+                        if (i === 1) choose(sec);
                         stage(i);
-                        keyMode(false);
+                        preview(undefined);
                         reveal("");
                       }}
                     >
@@ -473,8 +644,29 @@ export function DiscreteMath({
                 </nav>
                 {step === 0 ? (
                   <>
+                    {section && (
+                      <button
+                        className="backRead"
+                        onClick={() => read(section)}
+                      >
+                        Back to {sectionLabel(section)}
+                        {currentPage ? " · PDF page " + currentPage : ""}
+                      </button>
+                    )}
                     <Player video={video} key={video.id} />
                     <h3>{video.title}</h3>
+                    {video.section && (
+                      <div className="videoReadings">
+                        <small>Read with video {video.number}</small>
+                        {[video.section, ...video.related].map((id) => (
+                          <button key={id} onClick={() => read(id)}>
+                            <BookOpen />
+                            <span>{sectionLabel(id)}</span>
+                            <span className="tag">{connection(video, id)}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     <div className="flex gap-3 flex-wrap">
                       <button
                         className="primary"
@@ -487,12 +679,12 @@ export function DiscreteMath({
                       </button>
                       {unit.at(-1) !== video ? (
                         <button onClick={() => open(videos[video.number])}>
-                          Next lecture <ArrowRight />
+                          Next lecture
                         </button>
                       ) : (
                         video.section && (
                           <button onClick={() => read(video.section)}>
-                            Read § {video.section} <ArrowRight />
+                            Read § {video.section}
                           </button>
                         )
                       )}
@@ -500,46 +692,94 @@ export function DiscreteMath({
                   </>
                 ) : !book ? (
                   importPrompt
-                ) : step === 1 && source ? (
+                ) : step === 1 ? (
                   <>
-                    <h3>{keyView ? "Answer file" : sec}</h3>
-                    {!keyView && !optional && !book.index.sections[sec] && (
+                    {upgrading ? (
                       <p>
-                        Section heading not detected. Enter the PDF page below
-                        to save your place.
+                        Finding section boundaries in your saved copy. Your
+                        notes and progress will stay in place.
                       </p>
+                    ) : (
+                      <>
+                        <PageSettings
+                          key={sec}
+                          book={book}
+                          id={sec}
+                          save={saveRange}
+                        />
+                        {range && currentPage && (
+                          <>
+                            <Suspense fallback="Loading reader…">
+                              <Reader
+                                key={sec}
+                                book={book}
+                                range={range}
+                                page={currentPage}
+                                go={(n) =>
+                                  patch({
+                                    pages: {
+                                      ...p.pages,
+                                      [sec]: within(range, n),
+                                    },
+                                  })
+                                }
+                              />
+                            </Suspense>
+                            <details className="readNotes">
+                              <summary>
+                                Reading notes
+                                {p.notes["reading/" + sec]
+                                  ? " · Saved on this device"
+                                  : ""}
+                              </summary>
+                              <textarea
+                                aria-label={"Reading notes for " + sec}
+                                placeholder="Write down a definition or idea to revisit…"
+                                value={p.notes["reading/" + sec] ?? ""}
+                                onChange={(e) =>
+                                  patch({
+                                    notes: {
+                                      ...p.notes,
+                                      ["reading/" + sec]: e.target.value,
+                                    },
+                                  })
+                                }
+                              />
+                            </details>
+                            <div className="flex gap-2 flex-wrap mt-4">
+                              <button
+                                className="primary"
+                                onClick={() => toggle("read", sec)}
+                              >
+                                {p.read.includes(sec)
+                                  ? "Read · Undo"
+                                  : "Mark as read"}
+                              </button>
+                              {!optional && (
+                                <button onClick={() => stage(2)}>
+                                  Practice this section
+                                </button>
+                              )}
+                            </div>
+                          </>
+                        )}
+                      </>
                     )}
-                    <Suspense fallback="Loading reader…">
+                  </>
+                ) : sourcePage && source ? (
+                  <>
+                    <button onClick={() => preview(undefined)}>
+                      Back to exercises
+                    </button>
+                    <Suspense fallback="Opening source page…">
                       <Reader
-                        key={pageId}
+                        key={"source-" + sourcePage.page}
                         book={source}
-                        page={page}
-                        go={(n) =>
-                          patch({ pages: { ...p.pages, [pageId]: n } })
-                        }
+                        page={sourcePage.page}
+                        range={fullPage(sourcePage.page)}
+                        go={() => {}}
                       />
                     </Suspense>
-                    {!keyView && (
-                      <button
-                        className="primary mt-3"
-                        onClick={() => toggle("read", sec)}
-                      >
-                        {p.read.includes(sec) ? "Read · Undo" : "Mark as read"}
-                      </button>
-                    )}
-                    {!optional && (
-                      <button
-                        onClick={() => {
-                          stage(2);
-                          keyMode(false);
-                        }}
-                      >
-                        {keyView
-                          ? "Back to exercises"
-                          : "Practice this section"}{" "}
-                        <ArrowRight />
-                      </button>
-                    )}
                   </>
                 ) : (
                   <>
@@ -552,7 +792,7 @@ export function DiscreteMath({
                     </p>
                     {!questions.length && (
                       <button onClick={() => read(sec)}>
-                        Browse the original pages
+                        Read this section
                       </button>
                     )}
                     {questions.length > 0 && (
@@ -582,7 +822,12 @@ export function DiscreteMath({
                               })
                             }
                           />
-                          <button onClick={() => read(sec, q.page)}>
+                          <button
+                            onClick={() => {
+                              preview({ page: q.page, key: false });
+                              window.scrollTo(0, 0);
+                            }}
+                          >
                             Page {q.page}
                           </button>
                           {a && (
@@ -601,9 +846,13 @@ export function DiscreteMath({
                             <p>
                               {a.text}{" "}
                               <button
-                                onClick={() =>
-                                  read(sec, a.page, !!key?.index.answers[id])
-                                }
+                                onClick={() => {
+                                  preview({
+                                    page: a.page,
+                                    key: !!key?.index.answers[id],
+                                  });
+                                  window.scrollTo(0, 0);
+                                }}
                               >
                                 Answer page {a.page}
                               </button>
@@ -618,7 +867,7 @@ export function DiscreteMath({
                           className="primary"
                           onClick={() => read(refs[refs.indexOf(sec) + 1])}
                         >
-                          Read § {refs[refs.indexOf(sec) + 1]} <ArrowRight />
+                          Read § {refs[refs.indexOf(sec) + 1]}
                         </button>
                       ) : (
                         units[index + 1] && (
@@ -626,7 +875,7 @@ export function DiscreteMath({
                             className="primary"
                             onClick={() => open(units[index + 1][0])}
                           >
-                            Next unit <ArrowRight />
+                            Next unit
                           </button>
                         )
                       ))}
@@ -641,8 +890,8 @@ export function DiscreteMath({
             <h2>Textbook library</h2>
             <p className="flex items-center gap-2">
               <LockKeyhole />
-              Files stay in this browser. Clearing site data removes your files
-              and progress.
+              PDFs stay in this browser. Clearing site data removes files and
+              local progress.
             </p>
             <label>
               <input
@@ -701,19 +950,34 @@ export function DiscreteMath({
                 </section>
               );
             })}
-            <p role="status">{status}</p>
+
             {book && (
               <>
                 {[book.index.sections, book.index.review].map((group, i) => (
-                  <section key={i}>
+                  <section key={i} className="librarySections">
                     <h3>
                       {i ? "Optional chapter material" : "Browse sections"}
                     </h3>
-                    {Object.keys(group).map((s) => (
-                      <button key={s} onClick={() => read(s)}>
-                        {s}
-                      </button>
-                    ))}
+                    {Object.keys(group)
+                      .sort((a, b) =>
+                        a.localeCompare(b, "en", { numeric: true }),
+                      )
+                      .map((s) => {
+                        const r = book.corrections?.[s] ?? book.ranges?.[s];
+                        return (
+                          <button key={s} onClick={() => read(s)}>
+                            <BookOpen />
+                            <span>{sectionLabel(s)}</span>
+                            <span className="sub">
+                              {r
+                                ? r.first === r.last
+                                  ? "p. " + r.first
+                                  : "pp. " + r.first + "–" + r.last
+                                : "Set pages"}
+                            </span>
+                          </button>
+                        );
+                      })}
                   </section>
                 ))}
               </>

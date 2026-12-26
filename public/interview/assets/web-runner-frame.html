@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; form-action 'none'; base-uri 'none'">
+<script>
+  // The parent sets sandbox="allow-scripts" without same-origin privileges.
+  addEventListener('message',event=>{
+    if(event.source!==parent || parent===window || typeof event.data!=='string')return
+    document.open()
+    document.write(event.data)
+    document.close()
+  },{once:true})
+</script>

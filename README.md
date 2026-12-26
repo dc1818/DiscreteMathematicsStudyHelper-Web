@@ -1,4 +1,4 @@
-# Discrete Mathematics Study Helper
+# Discrete Mathematics & Interview Study Helper
 
 A standalone browser version of Discrete Mathematics Textbook Helper. Follow [Trefor Bazett’s discrete math playlist](https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS) in 44 units. Consecutive lectures that share a primary section are grouped. The introduction and closing lesson are video only.
 
@@ -8,21 +8,25 @@ For the prebuilt package, extract all files and double-click `Start-Study-Helper
 
 Use Node.js 24 and npm. Run `npm ci`, then `npm run dev`. For a release, run `npm test`, `npm run build` and `npm run preview`. Use HTTP on localhost or HTTPS on a host so YouTube can identify the embedding origin.
 
-For Cloudflare Pages, connect this repository, use Node 24, set the build command to `npm run build` and the output directory to `dist`. No API keys, functions or database are required. The static headers in `public/_headers` restrict connections and permit the YouTube player.
+The regular build serves the static app from `dist`. Local progress uses this browser profile and origin. The hosted version adds an authenticated Worker and D1. To verify the Worker bundle without hosting credentials, use `npm run check:worker` after a static build.
 
-## Study
+## Mathematics
 
-- Search the outline by lecture title or section. Save units with the bookmark button. Watch online or choose a local video for this session. Mark lectures complete manually.
-- To use Read and Practice, open Library and choose your own searchable PDF of Kenneth H. Rosen’s *Discrete Mathematics and Its Applications*, eighth edition. An optional answer PDF should use section headings like “Section 2.1” and numbered answers.
-- Import checks title, author, edition and subject evidence. Browser storage holds the PDFs, extracted indexes and progress for this origin and browser profile. Removing a file removes its index. Clearing site data also erases progress. Changing domains starts a separate library.
-- Review your written solutions against available odd-numbered answers. This is self-assessment. Use the page links to verify mathematical notation, figures and question boundaries.
+- Open Library, confirm you own the materials, and select a searchable PDF of Kenneth H. Rosen’s *Discrete Mathematics and Its Applications*, eighth edition. You may supply a separate answer PDF with numbered answers under section headings. No textbook, solution files, videos, installers or extracted text are included.
+- Read uses one-based physical PDF pages. It locates headings using bookmarks, text size, position and title, then clips the start and end to the assigned material. Exercise headings, chapter material or the next section end the reading. When a boundary cannot be verified, enter both page numbers. **Adjust pages** saves a correction for this copy. It can also restore automatic detection. Old indexes are upgraded locally. There is no OCR. Scans and unusual layouts can require correction.
+- The section panel lists primary, direct and background lectures, including those from other units. Replaying a lecture retains the route back to that section and its page. Each lecture lists the corresponding readings. Mark completion manually. Use Practice to work on questions, check the original page and reveal available odd-numbered answers.
+- Course metadata comes from [desktop release 2.8.12](https://github.com/dc1818/DiscreteMathematicsStudyHelper/releases/tag/2.8.12). See DESKTOP-LICENSE.txt. Tests use synthetic examples.
 
-## Port scope
+## Interview prep
 
-The course metadata comes from the [desktop 2.8.12 release](https://github.com/dc1818/DiscreteMathematicsStudyHelper/releases/tag/2.8.12). Only lecture identifiers, titles, durations, ordering, topics and section references are included. See DESKTOP-LICENSE.txt for the upstream notice. No books, solutions, videos, extracted PDF text or executables are distributed. YouTube receives player requests when a lecture opens. The app does not send imported files or written work to a server.
+Open Interview prep for daily assignments, the question bank, spaced repetition, custom cards, an error log, resources, and course progress. Learning tracks includes Rust and algorithms. The schedule also covers The Odin Project, CS50P and JavaScript. After textbook import, the math block can appear on study days. It opens the same reader and can be marked complete separately from individual lessons. Sunday remains a rest day.
 
-PDF.js and a TypeScript indexer replace the desktop parsing pipeline. Text order, columns, scans, complex equations and nonstandard headings can affect detection. There is no OCR, native region export, desktop database migration or automatic proof grading. Tests use synthetic examples. The original textbook is not a test fixture.
+The interview dashboard and workspaces are adapted from [dc1818/interview-helper](https://github.com/dc1818/interview-helper/tree/3fb1a19cf2692b74adb6b18f7762dbd78aaff134). The shared reader replaces the earlier math module. Original interview storage keys are preserved for the same browser origin. Data from a different domain does not automatically transfer.
 
-## Future integration
+YouTube receives embed requests when watching online. JavaScript and web previews run in sandboxed frames. Python loads Pyodide on demand from jsDelivr. Rust source goes to the public Rust Playground only when you choose that run action. Network availability can affect these tools. Local practice tests are independent of official course and LeetCode judges. Lucide icons retain their license in public/interview/assets.
 
-Interview Study Helper is a separate project. The named DiscreteMath component takes an optional onProgress callback for the parent application. It reports the current YouTube ID, watched IDs, saved unit IDs, read sections and completed exercise IDs. Notes, PDF pages and file data remain private. The standalone entry point mounts it without authentication or remote sync. The host can import the course data separately from src/course.ts.
+## Cloud progress
+
+Use Cloud to save or merge completion data across devices. The shared snapshot contains watched and saved video IDs, numbered readings, completed exercise IDs, daily block IDs, track progress and ratings for built-in questions. Merging takes the union of completions and the furthest track position. Use Replace with this device to propagate an undo, or delete the cloud copy independently. Browser storage still contains the local copy. PDFs, extracted content, video files, page choices, notes, drafts, error details and custom cards are excluded. Reimport owned PDFs on each device or new origin.
+
+The private deployment has a host-managed manifest with a D1 binding named DB. Its build packages the static assets into a Worker, and the host applies the schema in drizzle/ before deployment. The API relies on the hosting dispatcher to authenticate visitors and set the trusted user ID header. Do not expose this Worker directly on an untrusted origin. A standalone deployment needs its own trusted identity layer. No database credentials or hosting identity are required for a static build.

@@ -27,3 +27,23 @@ export const initial: Progress = {
   notes: {},
   pages: {},
 };
+
+import metadata from "./sections.json" with { type: "json" };
+export const sectionTitles: Record<string, string> = metadata.titles;
+const context: Record<string, number[]> = metadata.context;
+export function sectionLabel(id: string) {
+  return sectionTitles[id]
+    ? "§ " + id + " · " + sectionTitles[id]
+    : /^\d+\.\d+$/.test(id)
+      ? "§ " + id
+      : id;
+}
+export function connection(v: Video, id: string) {
+  if (!id) return;
+  if (v.section === id) return "Primary";
+  if (v.related.includes(id))
+    return context[id]?.includes(v.number) ? "Background" : "Direct";
+}
+export function sectionVideos(id: string) {
+  return videos.filter((v) => connection(v, id));
+}

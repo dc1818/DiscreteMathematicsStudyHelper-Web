@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "test": "node --test tests/*.mjs",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node worker/build.mjs",
     "dev": "vite",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:worker": "node worker/build.mjs --verify"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

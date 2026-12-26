@@ -8,17 +8,20 @@ const types = {
   js: "text/javascript",
   mjs: "text/javascript",
   css: "text/css",
+  html: "text/html; charset=utf-8",
+  svg: "image/svg+xml",
 };
-const headers = Object.fromEntries(
-  readFileSync(new URL("_headers", dist), "utf8")
-    .trim()
-    .split("\n")
-    .slice(1)
-    .map((line) => {
-      const colon = line.indexOf(":");
-      return [line.slice(0, colon).trim(), line.slice(colon + 1).trim()];
-    }),
-);
+const policies = {};
+let group;
+for (const line of readFileSync(new URL("_headers", dist), "utf8")
+  .trim()
+  .split("\n")) {
+  if (line.startsWith("/")) group = policies[line] = {};
+  else if (line.trim()) {
+    const colon = line.indexOf(":");
+    group[line.slice(0, colon).trim()] = line.slice(colon + 1).trim();
+  }
+}
 const origin = "http://127.0.0.1:4173";
 const server = createServer((req, res) => {
   if (
@@ -26,7 +29,8 @@ const server = createServer((req, res) => {
     !["GET", "HEAD"].includes(req.method)
   )
     return res.writeHead(403).end();
-  const path = req.url.split("?")[0];
+  const path = req.url.split("?")[0].replace(/\/$/, "/index.html");
+  const headers = { ...policies["/*"], ...policies[path] };
   if (path === "/" || path === "/index.html")
     return res
       .writeHead(200, {
@@ -34,7 +38,9 @@ const server = createServer((req, res) => {
         "Content-Type": "text/html; charset=utf-8",
       })
       .end(index);
-  const match = path.match(/^\/assets\/[\w.-]+\.(js|mjs|css)$/);
+  const match = path.match(
+    /^\/(?:assets\/|interview\/(?:assets\/)?)[\w.-]+\.(js|mjs|css|svg|html)$/,
+  );
   if (match) {
     try {
       const data = readFileSync(new URL(path.slice(1), dist));
